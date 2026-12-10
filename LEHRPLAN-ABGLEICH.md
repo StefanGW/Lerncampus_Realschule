@@ -43,3 +43,10 @@ Geändert:
 Bestätigt ohne Änderung: Geschichte Vorgeschichte/Ägypten/Griechenland/Rom/Mittelalter, Deutsch (Wortarten, Satzglieder, Satzgefüge, Rechtschreibung), Biologie Tiere/Pflanzen/Nahrungsketten.
 
 Nicht eindeutig prüfbar: Englisch Realschule nennt bis Ende 6 nur Niveau A1 ohne Zeitformen; Zeitformen in Klasse 6 folgen dem üblichen Schulbuch. Die Zuordnung einzelner Punkte zu Klasse 5 oder 6 ist in den PDFs teils nicht erkennbar.
+
+## Runde 4: Umbau nach Lehrplan-Lernbereichen
+- Inseln in Mathe, Deutsch, Englisch, Geschichte, Erdkunde und Biologie tragen jetzt die Namen der offiziellen Lehrplan-Themen (NI: Kerncurriculum-Leitideen/Kompetenzbereiche, BY: LehrplanPLUS-Lernbereiche).
+- Mathe NI/BY fein gegliedert (Zahlen und Operationen, Größen und Messen, Raum und Form, Funktionaler Zusammenhang, Daten und Zufall bzw. M5/M6-Lernbereiche).
+- Viele Themen nutzen Aufgaben der bayerischen Realschule 6 über Wrapper wieder; die genaue Passung zum jeweiligen Lehrplan ist nicht für jedes Thema einzeln geprüft.
+- Neu: Musik, Kunst, Religion/Werte (konfessionsneutral), Informatik, Politik/Gesellschaft, Natur und Technik und Grundschule mit weiteren Themen.
+- Leere Fächer werden ausgeblendet. Sport ist ausgenommen.
