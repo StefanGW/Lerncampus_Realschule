@@ -3627,6 +3627,188 @@ TPX('sk6b_oeko', 'sk6b_a', 'Wald und Ökosystem', 'Wald-Welt', '🌲', 'Denke an
 TPX('sk6b_mensch_by', 'sk6b_a_by', 'Der Mensch', 'Körper-Kap', '🫀', 'Denke an Organe und ihre Aufgaben.', 'sk6b_mensch');
 TPX('sk6b_oeko_by', 'sk6b_a_by', 'Wald und Ökosystem', 'Wald-Welt', '🌲', 'Denke an Nahrungsketten.', 'sk6b_oeko');
 
+/* ===== Zusatzfächer: Natur und Technik, Informatik, Gesellschaft, Musik, Kunst, Religion und Werte =====
+   Grundschule 3/4 (Musik, Kunst, Religion und Werte) und weiterführende Schulen 5/6 (alle sechs Fächer), Niedersachsen und Bayern. */
+POOLS9.z_nt_stoffe = [
+  A('Wie nennt man den Übergang von flüssig zu fest?', 'Erstarren', ['Schmelzen', 'Verdampfen', 'Kondensieren'], '', true),
+  A('Wie nennt man den Übergang von fest zu flüssig?', 'Schmelzen', ['Erstarren', 'Verdampfen', 'Kondensieren'], '', true),
+  A('Bei welcher Temperatur siedet Wasser (bei normalem Luftdruck)?', '100 °C', ['0 °C', '50 °C', '212 °C'], ''),
+  A('Bei welcher Temperatur gefriert Wasser?', '0 °C', ['10 °C', '−10 °C', '100 °C'], ''),
+  A('Was passiert mit den meisten Stoffen, wenn man sie erwärmt?', 'Sie dehnen sich aus.', ['Sie ziehen sich zusammen.', 'Sie verschwinden.', 'Sie werden schwerer.'], ''),
+  A('Welches Gerät misst die Temperatur?', 'Thermometer', ['Barometer', 'Waage', 'Lineal'], '', true),
+  A('Warum schwimmt Holz auf Wasser?', 'Es hat eine geringere Dichte als Wasser.', ['Es ist leichter als Luft.', 'Es ist nass.', 'Es ist rund.'], ''),
+  A('Was ist ein Gemisch?', 'mehrere Stoffe, die vermischt sind', ['ein einzelner reiner Stoff', 'ein Metall', 'ein Gas'], ''),
+  A('Wie kann man Salz aus Salzwasser zurückgewinnen?', 'Wasser verdampfen lassen', ['Wasser filtern', 'Wasser abkühlen', 'Wasser schütteln'], ''),
+  A('Welches Gerät misst die Masse?', 'Waage', ['Thermometer', 'Uhr', 'Lineal'], '', true)
+];
+POOLS9.z_nt_licht = [
+  A('Wie entsteht ein Schatten?', 'Ein Gegenstand blockiert das Licht.', ['Licht verschwindet von allein.', 'Die Sonne ist kalt.', 'Der Boden saugt Licht auf.'], ''),
+  A('Wie breitet sich Licht aus?', 'geradlinig', ['in Kurven', 'nur nach oben', 'gar nicht'], ''),
+  A('Was passiert, wenn Licht auf einen Spiegel trifft?', 'Es wird zurückgeworfen.', ['Es verschwindet.', 'Es wird gelöscht.', 'Es wird zu Schall.'], 'Das nennt man Reflexion.'),
+  A('Welche Lichtquelle leuchtet von selbst?', 'Sonne', ['Mond', 'Spiegel', 'Buch'], 'Der Mond wird nur angestrahlt.', true),
+  A('Was ist der Schall?', 'Schwingungen, die sich in Luft ausbreiten', ['ein Lichtstrahl', 'ein Magnet', 'ein Strom'], ''),
+  A('Kann sich Schall im luftleeren Raum ausbreiten?', 'Nein', ['Ja, immer', 'Nur nachts', 'Nur im Wasser'], 'Schall braucht einen Stoff, der schwingt.'),
+  A('Was ist ein Echo?', 'zurückgeworfener Schall', ['ein sehr leiser Ton', 'ein Lichtblitz', 'ein Magnetfeld'], ''),
+  A('Wie nennt man die Anzahl der Schwingungen pro Sekunde?', 'Frequenz', ['Lautstärke', 'Länge', 'Dichte'], 'Hohe Frequenz = hoher Ton.'),
+  A('Was ist schneller: Licht oder Schall?', 'Licht', ['Schall', 'beides gleich', 'kommt auf die Uhrzeit an'], 'Darum sieht man den Blitz vor dem Donner.')
+];
+POOLS9.z_nt_strom = [
+  A('Was braucht man für einen einfachen Stromkreis?', 'Quelle, Leitung und Verbraucher', ['nur eine Lampe', 'nur Wasser', 'nur einen Magneten'], ''),
+  A('Welcher Stoff leitet Strom gut?', 'Kupfer', ['Holz', 'Gummi', 'Glas'], '', true),
+  A('Welcher Stoff ist ein Isolator?', 'Kunststoff', ['Eisen', 'Kupfer', 'Aluminium'], '', true),
+  A('Welche Pole ziehen sich bei Magneten an?', 'ungleiche Pole', ['gleiche Pole', 'Nordpol und Nordpol', 'keine'], ''),
+  A('Was zieht ein Magnet an?', 'Eisen', ['Holz', 'Kunststoff', 'Papier'], '', true),
+  A('Wie nennt man den Schalter, der einen Stromkreis unterbricht?', 'Ausschalter', ['Verbraucher', 'Magnet', 'Isolator'], ''),
+  A('Was zeigt eine Kompassnadel an?', 'Norden', ['Süden', 'Westen', 'Osten'], 'Die Nadel ist ein kleiner Magnet.'),
+  A('Wie heißt die Einheit der Stromstärke?', 'Ampere', ['Volt', 'Watt', 'Joule'], '', true),
+  A('Warum ist Strom aus der Steckdose gefährlich?', 'Er kann durch den Körper fließen.', ['Er ist sehr schwer.', 'Er ist kalt.', 'Er ist laut.'], '')
+];
+POOLS9.z_inf_computer = [
+  A('Was ist ein Algorithmus?', 'eine genaue Schritt-für-Schritt-Anleitung', ['ein Computerspiel', 'ein Kabel', 'ein Bildschirm'], ''),
+  A('Was gehört zur Hardware?', 'Tastatur', ['Textverarbeitung', 'Browser', 'Betriebssystem'], 'Hardware kann man anfassen.', true),
+  A('Was gehört zur Software?', 'ein Programm', ['Maus', 'Monitor', 'Drucker'], '', true),
+  A('Wofür steht „Eingabe – Verarbeitung – Ausgabe“?', 'für den Ablauf in einem Computer', ['für das Wetter', 'für ein Spiel', 'für Musik'], ''),
+  A('Welches Gerät ist ein Ausgabegerät?', 'Bildschirm', ['Tastatur', 'Maus', 'Mikrofon'], '', true),
+  A('Welches Gerät ist ein Eingabegerät?', 'Tastatur', ['Bildschirm', 'Lautsprecher', 'Drucker'], '', true),
+  A('Was bedeutet „bit“?', 'die kleinste Informationseinheit (0 oder 1)', ['ein Kabel', 'ein Passwort', 'ein Spiel'], ''),
+  A('Wie viele Bit sind ein Byte?', '8', ['2', '10', '16'], ''),
+  A('Was bewirkt eine Schleife in einem Programm?', 'Sie wiederholt Anweisungen.', ['Sie löscht das Programm.', 'Sie startet den Computer.', 'Sie zeichnet ein Bild.'], '')
+];
+POOLS9.z_inf_netz = [
+  A('Was macht ein sicheres Passwort aus?', 'lang, mit Zahlen und Sonderzeichen', ['der eigene Name', '1234', 'das Geburtsdatum'], ''),
+  A('Was sollst du im Internet nicht verraten?', 'Adresse und Passwörter', ['deinen Lieblingsfarbe', 'welches Buch du magst', 'dein Lieblingstier'], ''),
+  A('Was ist ein Browser?', 'ein Programm, um Webseiten anzuzeigen', ['ein Bildschirm', 'ein Kabel', 'eine Taste'], ''),
+  A('Was tust du bei einer verdächtigen E-Mail mit Anhang?', 'nicht öffnen und Erwachsene fragen', ['sofort öffnen', 'an alle weiterleiten', 'das Passwort antworten'], ''),
+  A('Was bedeutet „www“?', 'World Wide Web', ['Wo Wie Was', 'Wireless Wide Water', 'Web with Wi-Fi'], ''),
+  A('Was ist Datenschutz?', 'der Schutz persönlicher Daten', ['ein Spiel', 'ein Programm', 'ein Kabel'], ''),
+  A('Was ist Cybermobbing?', 'Beleidigen oder Bloßstellen im Internet', ['ein Computerspiel', 'ein Virus', 'eine App'], 'Dagegen hilft: Beweise sichern und Erwachsene informieren.'),
+  A('Wie erkennst du eine sichere Webseite oft?', 'an „https“ und dem Schloss in der Adresszeile', ['an vielen Werbebannern', 'an bunten Farben', 'an großen Bildern'], '')
+];
+POOLS9.z_pol_demo = [
+  A('Wie nennt man die Herrschaft des Volkes?', 'Demokratie', ['Diktatur', 'Monarchie', 'Anarchie'], '', true),
+  A('Wie heißt das Grundgesetz der Bundesrepublik?', 'Grundgesetz', ['Verfassung der Kinder', 'Bürgerbuch', 'Kanzlerbuch'], 'Es trat 1949 in Kraft.'),
+  A('Wie heißt der Leiter einer Gemeinde meist?', 'Bürgermeister', ['Präsident', 'Kanzler', 'König'], '', true),
+  A('Wie viele Bundesländer hat Deutschland?', '16', ['12', '10', '20'], ''),
+  A('Wer beschließt Gesetze auf Bundesebene?', 'der Bundestag', ['die Schule', 'der Sportverein', 'das Rathaus allein'], ''),
+  A('Wie nennt man die Aufteilung der Macht in Gesetzgebung, Regierung und Rechtsprechung?', 'Gewaltenteilung', ['Machtmonopol', 'Zeugnisteilung', 'Stimmenteilung'], ''),
+  A('Was bedeutet „wählen“?', 'seine Stimme für jemanden abgeben', ['etwas verkaufen', 'etwas kaufen', 'etwas verstecken'], ''),
+  A('Wie wählt man in Deutschland?', 'geheim', ['laut vor allen', 'per Zuruf', 'durch Losen von Kindern'], 'Wahlen sind geheim, damit niemand unter Druck gerät.'),
+  A('Was ist ein Klassensprecher?', 'ein gewählter Vertreter der Klasse', ['der Lehrer', 'der Hausmeister', 'ein Schulbus'], '')
+];
+POOLS9.z_pol_zusammen = [
+  A('Welches Kinderrecht gibt es?', 'Recht auf Bildung', ['Recht auf nie Hausaufgaben', 'Recht auf ein eigenes Auto', 'Recht auf Süßigkeiten'], ''),
+  A('Was gehört zu einem fairen Streit?', 'zuhören und Lösungen suchen', ['schreien', 'schlagen', 'weglaufen'], ''),
+  A('Was ist ein Vorurteil?', 'ein Urteil ohne genaue Kenntnis', ['eine Hausaufgabe', 'ein Zeugnis', 'ein Gesetz'], ''),
+  A('Wie kann man Medien klug nutzen?', 'Quellen prüfen und Pausen machen', ['alles glauben', 'ständig online sein', 'nur Werbung ansehen'], ''),
+  A('Was bedeutet Toleranz?', 'andere Meinungen und Lebensweisen respektieren', ['alles gut finden', 'nie widersprechen', 'andere ausschließen'], ''),
+  A('Was ist Konsum?', 'Kaufen und Verbrauchen von Waren', ['Arbeiten', 'Lernen', 'Sparen'], ''),
+  A('Wozu dienen Steuern?', 'um Schulen, Straßen und vieles mehr zu bezahlen', ['um Süßigkeiten zu kaufen', 'nur für Politiker', 'um Schulden zu machen'], ''),
+  A('Was kann man gegen Mobbing tun?', 'Hilfe holen und nicht wegsehen', ['mitlachen', 'wegschauen', 'zurückmobben'], '')
+];
+POOLS9.z_mu_gs = [
+  A('Wie viele Schläge hat eine Viertelnote?', '1', ['2', '4', '½'], ''),
+  A('Wie viele Schläge hat eine halbe Note?', '2', ['1', '4', '3'], ''),
+  A('Wie viele Schläge hat eine ganze Note?', '4', ['2', '1', '8'], ''),
+  A('Zu welcher Instrumentenfamilie gehört die Trompete?', 'Blechblasinstrumente', ['Streichinstrumente', 'Schlaginstrumente', 'Holzblasinstrumente'], ''),
+  A('Zu welcher Familie gehört die Geige?', 'Streichinstrumente', ['Blechblasinstrumente', 'Schlaginstrumente', 'Tasteninstrumente'], '', true),
+  A('Zu welcher Familie gehört das Klavier?', 'Tasteninstrumente', ['Streichinstrumente', 'Blasinstrumente', 'Schlaginstrumente'], ''),
+  A('Wie nennt man Töne in leise und laut?', 'Dynamik', ['Tempo', 'Takt', 'Melodie'], '', true),
+  A('Was ist ein Rhythmus?', 'Abfolge von langen und kurzen Tönen', ['ein Gedicht', 'ein Bild', 'ein Instrument'], ''),
+  A('Wie viele Linien hat ein Notensystem?', '5', ['3', '4', '8'], '')
+];
+POOLS9.z_mu_gs2 = [
+  A('Wie heißt der erste Ton der Tonleiter beim Singen mit „do re mi“?', 'do', ['re', 'mi', 'fa'], ''),
+  A('Was ist ein Takt?', 'ein Abschnitt, der Notenwerte ordnet', ['ein Instrument', 'ein Lied', 'ein Komponist'], ''),
+  A('Was ist eine Melodie?', 'eine Folge von Tönen mit Rhythmus', ['ein Geräusch', 'ein Text', 'ein Bild'], ''),
+  A('Zu welcher Gruppe gehört die Trommel?', 'Schlaginstrumente', ['Blasinstrumente', 'Streichinstrumente', 'Tasteninstrumente'], '', true),
+  A('Was heißt „forte“?', 'laut', ['leise', 'schnell', 'langsam'], ''),
+  A('Was heißt „piano“?', 'leise', ['laut', 'schnell', 'langsam'], ''),
+  A('Was heißt „Chor“?', 'eine Gruppe von Sängern', ['ein Orchester', 'ein Solist', 'ein Instrument'], ''),
+  A('Mit welchem Teil des Körpers klatscht man?', 'mit den Händen', ['mit den Füßen', 'mit der Nase', 'mit dem Kopf'], '')
+];
+POOLS9.z_mu_sek = [
+  A('Was heißt „allegro“?', 'schnell und lebhaft', ['langsam', 'leise', 'laut'], ''),
+  A('Was heißt „adagio“?', 'langsam', ['schnell', 'laut', 'leise'], ''),
+  A('Wie heißt die Zeichenfolge am Anfang des Notensystems?', 'Notenschlüssel', ['Taktstrich', 'Dynamikzeichen', 'Fermate'], ''),
+  A('Welche Töne gehören zur Stammtonreihe?', 'c d e f g a h', ['a b c d e f g', 'c c# d d# e', 'do re mi fa so'], ''),
+  A('Zu welchen Instrumenten gehört die Querflöte?', 'Holzblasinstrumente', ['Blechblasinstrumente', 'Streichinstrumente', 'Schlaginstrumente'], ''),
+  A('Wer leitet ein Orchester?', 'der Dirigent', ['der Pianist', 'der Sänger', 'der Techniker'], '', true),
+  A('Wer schrieb die „Zauberflöte“?', 'Wolfgang Amadeus Mozart', ['Ludwig van Beethoven', 'Johann Sebastian Bach', 'Richard Wagner'], ''),
+  A('Wie viele Schläge hat ein 3/4-Takt?', '3', ['4', '2', '6'], ''),
+  A('Was bedeutet ein Vorzeichen „♯“?', 'Der Ton wird einen Halbton höher.', ['Der Ton wird tiefer.', 'Der Ton wird lauter.', 'Der Ton bleibt gleich.'], '')
+];
+POOLS9.z_ku_gs = [
+  A('Wie heißen die drei Grundfarben (Malfarben)?', 'Gelb, Rot, Blau', ['Grün, Orange, Lila', 'Schwarz, Weiß, Grau', 'Rosa, Braun, Grün'], ''),
+  A('Welche Farbe entsteht aus Gelb und Blau?', 'Grün', ['Orange', 'Lila', 'Braun'], ''),
+  A('Welche Farbe entsteht aus Rot und Gelb?', 'Orange', ['Grün', 'Lila', 'Rosa'], ''),
+  A('Welche Farbe entsteht aus Rot und Blau?', 'Lila (Violett)', ['Grün', 'Orange', 'Gelb'], ''),
+  A('Wie nennt man ein Bild aus Papierstücken, die man aufklebt?', 'Collage', ['Skulptur', 'Fotografie', 'Zeichnung'], '', true),
+  A('Womit malt man mit Wasserfarben?', 'mit Pinsel und Wasser', ['mit Bleistift', 'mit Kreide auf Papier ohne Wasser', 'mit Schere'], ''),
+  A('Wie nennt man ein Bild von einer Person?', 'Porträt', ['Landschaft', 'Stillleben', 'Muster'], '', true),
+  A('Wie nennt man Bilder von Bergen, Wiesen und Flüssen?', 'Landschaft', ['Porträt', 'Stillleben', 'Skulptur'], '', true),
+  A('Wie nennt man dreidimensionale Kunstwerke aus Ton oder Stein?', 'Skulptur', ['Zeichnung', 'Foto', 'Druck'], '', true)
+];
+POOLS9.z_ku_sek = [
+  A('Wie heißen die Komplementärfarben zu Rot?', 'Grün', ['Blau', 'Gelb', 'Orange'], 'Komplementärfarben liegen im Farbkreis gegenüber.'),
+  A('Was ist die Perspektive in einem Bild?', 'die räumliche Tiefe', ['die Farbe', 'der Rahmen', 'der Titel'], ''),
+  A('Was ist ein Fluchtpunkt?', 'der Punkt, in dem Linien in der Ferne zusammenlaufen', ['die Mitte des Papiers', 'ein Farbklecks', 'eine Signatur'], ''),
+  A('Wie nennt man helle und dunkle Töne einer Farbe?', 'Helligkeit', ['Sättigung', 'Perspektive', 'Rahmen'], ''),
+  A('Wer malte die „Mona Lisa“?', 'Leonardo da Vinci', ['Pablo Picasso', 'Vincent van Gogh', 'Claude Monet'], ''),
+  A('Wie nennt man ein Bild von Gegenständen wie Obst und Blumen?', 'Stillleben', ['Porträt', 'Landschaft', 'Skulptur'], ''),
+  A('Was bedeutet „Druck“ in der Kunst?', 'ein Bild, das mit einer Druckform vervielfältigt wird', ['ein starker Schlag', 'ein Drucker', 'ein Rahmen'], ''),
+  A('Was ist ein Schatten in einer Zeichnung?', 'die dunkle Fläche, die den Körper plastisch macht', ['die Hintergrundfarbe', 'der Rahmen', 'die Signatur'], ''),
+  A('Welche Farben sind warme Farben?', 'Rot, Orange, Gelb', ['Blau, Grün, Violett', 'Schwarz, Weiß, Grau', 'Braun, Grau, Weiß'], '')
+];
+POOLS9.z_re_gs = [
+  A('Welches Fest feiern Christen an Weihnachten?', 'die Geburt von Jesus', ['die Auferstehung', 'den Beginn des Frühlings', 'das Ende des Sommers'], ''),
+  A('Welches Fest feiern Christen an Ostern?', 'die Auferstehung von Jesus', ['die Geburt von Jesus', 'die Erntezeit', 'den Jahreswechsel'], ''),
+  A('Wie heißt die heilige Schrift der Christen?', 'Bibel', ['Koran', 'Tora', 'Veden'], '', true),
+  A('Wie heißt das Gotteshaus der Muslime?', 'Moschee', ['Kirche', 'Synagoge', 'Tempel'], '', true),
+  A('Wie heißt das Gotteshaus der Juden?', 'Synagoge', ['Moschee', 'Kirche', 'Pagode'], '', true),
+  A('Wie heißt das Gotteshaus der Christen?', 'Kirche', ['Moschee', 'Synagoge', 'Tempel'], '', true),
+  A('Was bedeutet „teilen“?', 'anderen etwas abgeben', ['alles behalten', 'etwas verstecken', 'etwas wegwerfen'], 'Teilen gehört zu den Werten vieler Religionen.'),
+  A('Wie sollen wir mit anderen umgehen?', 'respektvoll und freundlich', ['rücksichtslos', 'laut und gemein', 'gleichgültig'], ''),
+  A('Was bedeutet „Regeln“ in einer Gemeinschaft?', 'Absprachen, damit alle gut zusammenleben', ['Verbote nur für Kinder', 'Spiele', 'Geheimnisse'], '')
+];
+POOLS9.z_re_sek = [
+  A('Wie heißt die heilige Schrift der Muslime?', 'Koran', ['Bibel', 'Tora', 'Bhagavad Gita'], '', true),
+  A('Wie heißt die heilige Schrift der Juden?', 'Tora', ['Koran', 'Bibel', 'Veden'], '', true),
+  A('Wie nennt man den Gründer des Buddhismus?', 'Siddhartha Gautama (Buddha)', ['Mohammed', 'Mose', 'Jesus'], ''),
+  A('Welches Fest feiern Juden im Frühling zur Erinnerung an den Auszug aus Ägypten?', 'Pessach', ['Ramadan', 'Diwali', 'Pfingsten'], ''),
+  A('Wie heißt der Fastenmonat der Muslime?', 'Ramadan', ['Pessach', 'Advent', 'Diwali'], '', true),
+  A('Welche fünf Weltreligionen werden oft genannt?', 'Christentum, Islam, Judentum, Hinduismus, Buddhismus', ['Kunst, Musik, Sport, Politik, Technik', 'Erde, Wasser, Feuer, Luft, Äther', 'Zeus, Hera, Apollon, Athene, Ares'], ''),
+  A('Wie nennt man religiöse Vorschriften zum Essen im Judentum und Islam?', 'Speisegebote', ['Schulregeln', 'Hausordnung', 'Spielregeln'], ''),
+  A('Was bedeutet „Toleranz“ im Zusammenleben der Religionen?', 'andere Glaubensweisen achten', ['alle gleich glauben', 'nie über Religion sprechen', 'andere überzeugen müssen'], ''),
+  A('Was ist die Goldene Regel?', 'Behandle andere so, wie du selbst behandelt werden möchtest.', ['Wer zuerst kommt, mahlt zuerst.', 'Gold ist wertvoll.', 'Gleiches mit Gleichem vergelten.'], '')
+];
+const ZNI = ['ni', 'by'], ZALL = ['hs', 'real', 'ober', 'gym', 'ges', 'ms'];
+const zlb = (id, art, grade, subject, name, island, emoji, c1, c2, boss, bemo) => sklb(id, ZNI, art, grade, subject, 1, name, island, emoji, c1, c2, boss, bemo);
+LBS.push(
+  zlb('zm_gs', 'gs', [3, 4], 'musik', 'Töne, Takt und Instrumente', 'Musik-Insel', '🎵', '#ff9aef', '#b83fa8', 'Takt-Titan', '🥁'),
+  zlb('zk_gs', 'gs', [3, 4], 'kunst', 'Farben und Formen', 'Farben-Insel', '🎨', '#ffa58a', '#d1522a', 'Farb-Phantom', '👾'),
+  zlb('zr_gs', 'gs', [3, 4], 'religion', 'Feste, Regeln und Werte', 'Werte-Insel', '🕊️', '#e8e0a8', '#a8963a', 'Werte-Wächter', '🛡️'),
+  zlb('znt_a', ZALL, [5, 6], 'physik', 'Stoffe, Licht, Schall und Strom', 'Labor-Insel', '⚗️', '#7fe3ff', '#2a8fb8', 'Blitz-Titan', '⚡'),
+  zlb('zinf_a', ZALL, [5, 6], 'informatik', 'Computer und Netz', 'Code-Insel', '💻', '#9aa6ff', '#4a54c4', 'Bug-Boss', '🐛'),
+  zlb('zpol_a', ZALL, [5, 6], 'politik', 'Demokratie und Zusammenleben', 'Gemeinde-Insel', '🏘️', '#ffcf7f', '#c4852a', 'Rats-Riese', '🏛️'),
+  zlb('zm_sek', ZALL, [5, 6], 'musik', 'Musik verstehen', 'Orchester-Insel', '🎼', '#ff9aef', '#b83fa8', 'Dirigenten-Drache', '🐉'),
+  zlb('zk_sek', ZALL, [5, 6], 'kunst', 'Bilder und Farben', 'Atelier-Insel', '🖼️', '#ffa58a', '#d1522a', 'Farb-Phantom', '👾'),
+  zlb('zr_sek', ZALL, [5, 6], 'religion', 'Religionen und Werte', 'Weltreligionen-Insel', '🕊️', '#e8e0a8', '#a8963a', 'Werte-Wächter', '🛡️')
+);
+TPX('z_nt_stoffe', 'znt_a', 'Stoffe und Wärme', 'Stoff-Strand', '🧪', 'Denke an die Aggregatzustände.');
+TPX('z_nt_licht', 'znt_a', 'Licht und Schall', 'Licht-Leuchtturm', '💡', 'Denke an Licht und Schwingungen.');
+TPX('z_nt_strom', 'znt_a', 'Magnetismus und Strom', 'Strom-Schlucht', '🧲', 'Denke an Stromkreis und Pole.');
+TPX('z_inf_computer', 'zinf_a', 'Computer und Algorithmen', 'Computer-Kai', '🖥️', 'Denke an Eingabe, Verarbeitung, Ausgabe.');
+TPX('z_inf_netz', 'zinf_a', 'Internet und Sicherheit', 'Netz-Nest', '🌐', 'Denke an sicheres Verhalten.');
+TPX('z_pol_demo', 'zpol_a', 'Demokratie und Wahlen', 'Wahl-Wiese', '🗳️', 'Denke an die Regeln der Demokratie.');
+TPX('z_pol_zusammen', 'zpol_a', 'Zusammenleben und Medien', 'Zusammen-Zentrum', '🤝', 'Denke an Respekt und Fairness.');
+TPX('z_mu_gs', 'zm_gs', 'Noten und Instrumente', 'Noten-Nische', '🎶', 'Denke an Notenwerte und Familien.');
+TPX('z_mu_gs2', 'zm_gs', 'Lied und Rhythmus', 'Lieder-Lagune', '🥁', 'Denke an Melodie und Takt.');
+TPX('z_mu_sek', 'zm_sek', 'Noten, Tempo und Komponisten', 'Konzert-Kap', '🎻', 'Denke an Zeichen und Begriffe.');
+TPX('z_ku_gs', 'zk_gs', 'Farben und Techniken', 'Farben-Fjord', '🎨', 'Denke an das Mischen der Farben.');
+TPX('z_ku_sek', 'zk_sek', 'Farbe, Perspektive und Künstler', 'Atelier-Anhöhe', '🖌️', 'Denke an Farbkreis und Tiefe.');
+TPX('z_re_gs', 'zr_gs', 'Feste und Werte', 'Fest-Feld', '🕯️', 'Denke an Feste und Rücksicht.');
+TPX('z_re_sek', 'zr_sek', 'Weltreligionen', 'Weltkreis-Warte', '🌍', 'Denke an Schriften, Feste und Toleranz.');
+
 
 function generate(topic, diff, st) {
   const recent = (st && st.recent && st.recent[topic]) || [];
@@ -4311,16 +4493,20 @@ function lockerCard() {
 }
 
 /* ---------- Weltkarte ---------- */
-const WPOS_D = {sach: [17, 70], mathe: [18, 27], englisch: [50, 13], deutsch: [82, 27], bio: [84, 70], geo: [52, 84], geschichte: [17, 70]};
-const WPOS_M = {sach: [68, 56], mathe: [30, 11], englisch: [68, 24], deutsch: [30, 41], geschichte: [68, 56], geo: [30, 71], bio: [68, 85]};
-let WPOS = WPOS_D;
+const WORDER = ['mathe', 'deutsch', 'englisch', 'sach', 'geschichte', 'geo', 'bio', 'physik', 'informatik', 'politik', 'musik', 'kunst', 'religion'];
+let WPOS = {}, WROWS = 3;
 const narrow = () => { try { return window.matchMedia('(max-width:600px)').matches; } catch (e) { return false; } };
+function layoutMap(ids) {
+  const nr = narrow(), cols = nr ? 2 : (ids.length > 8 ? 4 : 3), rows = Math.max(1, Math.ceil(ids.length / cols)); WROWS = rows; WPOS = {};
+  ids.forEach((id, i) => { let r = Math.floor(i / cols), c = i % cols; if (r % 2) c = cols - 1 - c; WPOS[id] = [Math.round((c + .5) / cols * 100), Math.round((r + .5) / rows * 100 * .86 + 9)]; });
+}
 function worldMap() {
-  WPOS = narrow() ? WPOS_M : WPOS_D;
-  const sh = SUBJECTS.filter(s => s.playable || subjInArt(s)).map(s => s.id), ids = (narrow() ? ['mathe', 'englisch', 'deutsch', 'geschichte', 'geo', 'bio'] : ['mathe', 'englisch', 'deutsch', 'bio', 'geo', 'geschichte', 'mathe']).map(i => (i === 'geschichte' && !sh.includes(i) && sh.includes('sach') ? 'sach' : i)).filter(i => sh.includes(i)), at = WPOS[U().at] ? U().at : 'mathe', p = WPOS[at];
-  let h = `<div class="wmap"><svg class="wpath" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${ids.map(i => WPOS[i].join(',')).join(' ')}" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+  const sh = SUBJECTS.filter(s => s.playable || subjInArt(s)).map(s => s.id), ids = WORDER.filter(i => sh.includes(i));
+  layoutMap(ids);
+  const at = WPOS[U().at] ? U().at : ids[0], p = WPOS[at] || [50, 50], nr = narrow(), hgt = nr ? WROWS * 215 + 30 : Math.max(360, WROWS * 190 + 30);
+  let h = `<div class="wmap" style="aspect-ratio:auto;height:${hgt}px"><svg class="wpath" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${ids.map(i => WPOS[i].join(',')).join(' ')}" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
    <span class="cloud c1">☁️</span><span class="cloud c2">☁️</span><span class="cloud c3">☁️</span><span class="wcenter">🧭</span>`;
-  SUBJECTS.filter(s => sh.includes(s.id)).forEach(s => {
+  SUBJECTS.filter(s => ids.includes(s.id)).forEach(s => {
     const q = WPOS[s.id];
     if (s.playable) {
       const all = TOPICS.filter(x => ST.topics[x.id] && subjOfTopic(x.id) === s.id && topicVisible(x.id)), mast = all.filter(x => mastery(ST, x.id).ok).length;
@@ -4704,7 +4890,7 @@ function startExam() {
   if (!topics.length) return;
   startFree({kind: 'exam', exam: true, limit: 20, title: 'Probe-Arbeit ' + (SUBJECTS.find(s => s.id === e.subject) || {}).name, emoji: '📝', topics, total: 10, diffs: [1, 1, 2, 0]});
 }
-const ENDBOSS = {sach: {name: 'Entdecker-Wächter', emoji: '🔭'}, mathe: {name: 'Mathe-Titan', emoji: '🗿'}, englisch: {name: 'Vokabel-Drache', emoji: '🐉'}, deutsch: {name: 'Grammatik-Golem', emoji: '🤖'}, geschichte: {name: 'Zeitwächter', emoji: '⏳'}, geo: {name: 'Globus-Gigant', emoji: '🌋'}, bio: {name: 'Dschungel-Riese', emoji: '🦍'}};
+const ENDBOSS = {sach: {name: 'Entdecker-Wächter', emoji: '🔭'}, mathe: {name: 'Mathe-Titan', emoji: '🗿'}, englisch: {name: 'Vokabel-Drache', emoji: '🐉'}, deutsch: {name: 'Grammatik-Golem', emoji: '🤖'}, geschichte: {name: 'Zeitwächter', emoji: '⏳'}, geo: {name: 'Globus-Gigant', emoji: '🌋'}, bio: {name: 'Dschungel-Riese', emoji: '🦍'}, physik: {name: 'Blitz-Titan', emoji: '⚡'}, informatik: {name: 'Bug-Boss', emoji: '🐛'}, politik: {name: 'Rats-Riese', emoji: '🏛️'}, musik: {name: 'Takt-Titan', emoji: '🥁'}, kunst: {name: 'Farb-Phantom', emoji: '🎨'}, religion: {name: 'Werte-Wächter', emoji: '🕊️'}};
 function startEndboss(sid) {
   const b = ENDBOSS[sid]; if (!b || levelOf(ST.xp) < 5) return;
   const topics = TOPICS.filter(t => subjOfTopic(t.id) === sid && topicVisible(t.id) && isOpen(t.id)).map(t => t.id);
@@ -4821,16 +5007,16 @@ const gradesOf = art => (art === 'gs' ? [1, 2, 3, 4] : [5, 6, 7, 8, 9, 10]);
 const curLand = () => (LAENDER.some(l => l[0] === U().land) ? U().land : 'by');
 const curArt = () => { const a = artenOf(curLand()); return a.includes(U().art) ? U().art : (a.includes('real') ? 'real' : a[0]); };
 const curGrade = () => (gradesOf(curArt()).includes(U().grade) ? U().grade : (curArt() === 'gs' ? 3 : 6));
-const lbMatch = (l, land, art, grade) => [].concat(l.land || 'by').includes(land) && [].concat(l.art || 'real').some(a => a === '*' || a === art) && (l.grade || 6) === grade;
+const lbMatch = (l, land, art, grade) => [].concat(l.land || 'by').includes(land) && [].concat(l.art || 'real').some(a => a === '*' || a === art) && [].concat(l.grade || 6).includes(grade);
 const lbVisible = l => lbMatch(l, curLand(), curArt(), curGrade());
 const topicVisible = id => { const l = LBS.find(x => x.id === lbOf(id)); return !!l && lbVisible(l); };
-const gradeOfTopic = id => ((LBS.find(l => l.id === lbOf(id)) || {}).grade || 6);
+const gradeOfTopic = id => [].concat((LBS.find(l => l.id === lbOf(id)) || {}).grade || 6)[0];
 const contentReady = (land, art, grade) => LBS.some(l => lbMatch(l, land, art, grade));
 const landReady = land => LBS.some(l => [].concat(l.land || 'by').includes(land));
 const gradeReady = g => contentReady(curLand(), curArt(), g);
 const gLbs = () => LBS.filter(lbVisible);
 const gTopics = () => TOPICS.filter(t => topicVisible(t.id));
-const subjInArt = s => (s.id === 'sach' ? curArt() === 'gs' : ['geschichte', 'geo', 'bio'].includes(s.id) ? curArt() !== 'gs' : true);
+const subjInArt = s => (s.id === 'sach' ? curArt() === 'gs' : ['geschichte', 'geo', 'bio'].includes(s.id) ? curArt() !== 'gs' : ['physik', 'informatik', 'politik', 'musik', 'kunst', 'religion'].includes(s.id) ? false : true);
 const schoolLabel = () => `${(LAENDER.find(l => l[0] === curLand()) || [, 'Bayern'])[1]} · ${ARTEN[curArt()]} · ${curGrade()}. Klasse`;
 function setGrade(g) { if (!gradesOf(curArt()).includes(g)) return; U().grade = g; U().at = 'mathe'; save(); closeModal(); sfx('tick'); go('hub'); }
 
@@ -4897,7 +5083,13 @@ const SUBJECTS = [
   {id: 'geo', name: 'Geografie', emoji: '🗺️', c1: '#7fe36a', c2: '#2f9e44', playable: true},
   {id: 'geschichte', name: 'Geschichte', emoji: '🏛️', c1: '#c8a0ff', c2: '#6a3fd0', playable: true},
   {id: 'bio', name: 'Biologie', emoji: '🧬', c1: '#5fe3c0', c2: '#0d8f7a', playable: true},
-  {id: 'sach', name: 'Sachunterricht', emoji: '🔭', c1: '#ffb86b', c2: '#e0662a', playable: true}
+  {id: 'sach', name: 'Sachunterricht', emoji: '🔭', c1: '#ffb86b', c2: '#e0662a', playable: true},
+  {id: 'physik', name: 'Natur und Technik', emoji: '⚗️', c1: '#7fe3ff', c2: '#2a8fb8', playable: true},
+  {id: 'informatik', name: 'Informatik', emoji: '💻', c1: '#9aa6ff', c2: '#4a54c4', playable: true},
+  {id: 'politik', name: 'Gesellschaft', emoji: '🏘️', c1: '#ffcf7f', c2: '#c4852a', playable: true},
+  {id: 'musik', name: 'Musik', emoji: '🎵', c1: '#ff9aef', c2: '#b83fa8', playable: true},
+  {id: 'kunst', name: 'Kunst', emoji: '🎨', c1: '#ffa58a', c2: '#d1522a', playable: true},
+  {id: 'religion', name: 'Religion und Werte', emoji: '🕊️', c1: '#e8e0a8', c2: '#a8963a', playable: true}
 ];
 SUBJECTS.forEach(s => Object.defineProperty(s, 'playable', {get: () => LBS.some(l => l.subject === s.id && lbVisible(l)), configurable: true}));
 
