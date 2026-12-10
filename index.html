@@ -4023,6 +4023,74 @@ TPX('z_ku_sek', 'zk_sek', 'Farbe, Perspektive und Künstler', 'Atelier-Anhöhe',
 TPX('z_re_gs', 'zr_gs', 'Feste und Werte', 'Fest-Feld', '🕯️', 'Denke an Feste und Rücksicht.');
 TPX('z_re_sek', 'zr_sek', 'Weltreligionen', 'Weltkreis-Warte', '🌍', 'Denke an Schriften, Feste und Toleranz.');
 
+/* ===== Nachbesserung nach Lehrplan-Abgleich: Geschichte, Biologie, Englisch (Bayern) ===== */
+{
+  const L = id => LBS.find(l => l.id === id), T = id => TOPICS.find(t => t.id === id);
+  // --- Geschichte Bayern: Vorgeschichte bis Frühmittelalter erst in Klasse 6 (Gymnasium) ---
+  L('sk5g_a').land = ['ni'];
+  const g6 = L('sk6g_a_by'); g6.art = ['gym']; g6.name = 'Vorgeschichte, Antike und Frühmittelalter'; g6.island = 'Antike-Insel';
+  POOLS9.sk6g_mittelalter_by = [
+    A('Wie nennt man die Wanderung vieler germanischer Völker ab dem 4. Jahrhundert?', 'Völkerwanderung', ['Kreuzzug', 'Kolonisation', 'Reformation'], ''),
+    A('Welches Ereignis wird oft als Ende des Weströmischen Reiches genannt?', 'die Absetzung des letzten Kaisers 476', ['die Gründung Roms', 'die Schlacht bei Marathon', 'die Kaiserkrönung Karls des Großen'], ''),
+    A('In welche drei Teile zerfiel die Mittelmeerwelt nach der Antike?', 'Westeuropa, Byzantinisches Reich, islamische Welt', ['Nord, Süd, West', 'Rom, Athen, Karthago', 'Ägypten, Persien, Indien'], ''),
+    A('Wie heißt der Gründer des Islam?', 'Mohammed', ['Jesus', 'Mose', 'Buddha'], '', true),
+    A('Welcher Frankenkönig ließ sich um 500 taufen?', 'Chlodwig', ['Karl der Große', 'Augustus', 'Perikles'], ''),
+    A('Wer wurde im Jahr 800 in Rom zum Kaiser gekrönt?', 'Karl der Große', ['Chlodwig', 'Caesar', 'Alexander der Große'], ''),
+    A('Wo lag die wichtigste Pfalz Karls des Großen?', 'in Aachen', ['in Athen', 'in Rom', 'in Paris'], ''),
+    A('Wie nennt man das Herrschergeschlecht, zu dem Karl der Große gehörte?', 'Karolinger', ['Römer', 'Pharaonen', 'Habsburger'], ''),
+    A('Was verband das Reich der Franken?', 'germanische, christliche und römische Traditionen', ['nur römische Traditionen', 'nur ägyptische Traditionen', 'nur griechische Götter'], ''),
+    A('Wie nennt man die Zeit zwischen Antike und Hochmittelalter, etwa 500 bis 1000?', 'Frühmittelalter', ['Steinzeit', 'Neuzeit', 'Bronzezeit'], '')
+  ];
+  const tm = T('sk6g_mittelalter_by'); tm.name = 'Von der Antike zum Frühmittelalter'; tm.place = 'Franken-Fjord'; tm.emoji = '👑';
+  TPX('sk5g_vor_by6', 'sk6g_a_by', 'Vorgeschichte und Quellen', 'Höhlen-Hafen', '🦴', 'Denke an Funde und Quellen.', 'sk5g_vor');
+  TPX('sk5g_antike_by6', 'sk6g_a_by', 'Ägypten und Griechenland', 'Nil-Delta', '🏺', 'Denke an Pharaonen und Poleis.', 'sk5g_antike');
+  // --- Biologie Bayern: Mensch in Klasse 5, Wirbeltiere und Ökosystem in Klasse 6 ---
+  LBS.push(sklb('sk5b_by', ['by'], ['real', 'gym', 'ms'], 5, 'bio', 2, 'Der menschliche Körper', 'Körper-Kontinent', '🫀', '#ff9ab0', '#c43c64', 'Körper-Koloss', '🫁'));
+  T('sk6b_mensch_by').lb = 'sk5b_by';
+  g6.island = g6.island; L('sk6b_a_by').name = 'Wirbeltiere und Ökosystem'; L('sk6b_a_by').island = 'Natur-Kontinent';
+  TPX('sk6b_wirbel_by', 'sk6b_a_by', 'Wirbeltiere und Insekten', 'Tier-Tal', '🦊', 'Denke an Merkmale der Tiergruppen.', 'sk5b_tiere');
+  // --- Englisch Bayern: Present Progressive, Simple Past, Modalverben schon in Klasse 5; Present Perfect, will/going to in Klasse 6 ---
+  POOLS9.sk5e_zeiten_by = [
+    A('Welcher Satz steht im Present Progressive?', 'She is reading a book.', ['She reads a book.', 'She read a book.', 'She will read a book.'], ''),
+    A('Welcher Satz beschreibt eine Gewohnheit?', 'He plays football every Saturday.', ['He is playing football now.', 'He played football yesterday.', 'He has played football.'], ''),
+    A('Wie lautet das Simple Past von „go“?', 'went', ['goed', 'gone', 'going'], ''),
+    A('Wie lautet das Simple Past von „play“?', 'played', ['plaied', 'plays', 'playing'], ''),
+    A('Welches Modalverb drückt eine Erlaubnis aus?', 'may', ['must not', 'cannot', 'would'], ''),
+    A('Was bedeutet „You must not run here.“?', 'Du darfst hier nicht rennen.', ['Du musst hier rennen.', 'Du kannst hier rennen.', 'Du sollst langsam rennen.'], ''),
+    A('Welches Wort passt: „Look! It ___ raining.“', 'is', ['are', 'am', 'does'], ''),
+    A('Welches Wort passt: „Yesterday we ___ pizza.“', 'ate', ['eat', 'eaten', 'eating'], ''),
+    A('Wie bildet man eine Verneinung im Simple Past?', 'did not + Grundform', ['not + Grundform', 'does not + Grundform', 'was not + Grundform'], ''),
+    A('Welcher Satz ist richtig?', 'You should drink more water.', ['You should to drink more water.', 'You should drinks more water.', 'You should drank more water.'], '')
+  ];
+  LBS.push(sklb('sk5e_by', ['by'], ALL56, 5, 'englisch', 2, 'Zeiten und Modalverben', 'Past-Port', '⏱️', '#ffd27f', '#c4852a', 'Tempus-Titan', '⌛'));
+  TPX('sk5e_zeiten_by', 'sk5e_by', 'Present Progressive, Simple Past, Modalverben', 'Past-Port', '⏱️', 'Achte auf Signalwörter wie now oder yesterday.');
+  POOLS9.sk6e_grammatik_by = [
+    A('Welcher Satz steht im Present Perfect?', 'I have visited London.', ['I visited London.', 'I am visiting London.', 'I will visit London.'], ''),
+    A('Wie lautet das Partizip von „see“?', 'seen', ['saw', 'seed', 'seeing'], ''),
+    A('Welcher Satz zeigt eine Absicht?', 'I am going to learn Spanish.', ['I learned Spanish.', 'I have learned Spanish.', 'I learn Spanish yesterday.'], ''),
+    A('Welcher Satz zeigt eine spontane Entscheidung?', 'I will help you.', ['I am going to help you.', 'I helped you.', 'I help you yesterday.'], ''),
+    A('Welcher Satz steht im Past Progressive?', 'We were playing when it started to rain.', ['We played when it started to rain.', 'We have played when it started to rain.', 'We play when it started to rain.'], ''),
+    A('Wie lautet die Steigerung von „big“?', 'bigger', ['more big', 'biggest', 'bigier'], ''),
+    A('Wie lautet die Steigerung von „interesting“?', 'more interesting', ['interestinger', 'most interesting', 'interestingest'], ''),
+    A('Welcher Satz ist richtig?', 'My bike is as fast as yours.', ['My bike is as faster as yours.', 'My bike is more fast as yours.', 'My bike is fast than yours.'], ''),
+    A('Welches Wort passt: „There isn’t ___ milk.“', 'any', ['some', 'a', 'many'], ''),
+    A('Welches Wort passt: „How ___ apples do you want?“', 'many', ['much', 'any', 'a'], '')
+  ];
+  POOLS9.sk6e_land_by = [
+    A('Wie heißt die Hauptstadt der USA?', 'Washington, D.C.', ['New York', 'Los Angeles', 'Chicago'], ''),
+    A('Wie viele Bundesstaaten haben die USA?', '50', ['13', '48', '52'], ''),
+    A('Wie heißt die Hauptstadt von Schottland?', 'Edinburgh', ['Glasgow', 'Cardiff', 'Belfast'], ''),
+    A('Wie nennt man die Flagge Großbritanniens?', 'Union Jack', ['Stars and Stripes', 'Maple Leaf', 'Tricolore'], ''),
+    A('Welcher Fluss fließt durch London?', 'die Themse (River Thames)', ['der Rhein', 'die Donau', 'der Hudson'], ''),
+    A('Was bedeutet „social media“?', 'soziale Medien', ['Sozialkunde', 'Sozialhilfe', 'soziale Marktwirtschaft'], ''),
+    A('Was bedeutet „online safety“?', 'Sicherheit im Internet', ['Wartezeit im Internet', 'Internetgeschwindigkeit', 'Spielzeit'], ''),
+    A('Wie nennt man das Wetter, wenn viel Wasser vom Himmel fällt?', 'rainy', ['sunny', 'windy', 'foggy'], ''),
+    A('Wie heißt das bekannte Uhrenturm-Wahrzeichen in London?', 'Big Ben', ['Tower Bridge', 'London Eye', 'Buckingham Palace'], ''),
+    A('Welche Sprache spricht man in den USA vor allem?', 'Englisch', ['Spanisch allein', 'Französisch', 'Deutsch'], '')
+  ];
+  TPX('sk6e_land_by', 'sk6e_a_by', 'USA, London und Medien', 'Metropolis-Meer', '🗽', 'Denke an Länder, Städte und Medien.');
+}
+
 
 function generate(topic, diff, st) {
   const recent = (st && st.recent && st.recent[topic]) || [];
@@ -5240,7 +5308,7 @@ const landReady = land => LBS.some(l => [].concat(l.land || 'by').includes(land)
 const gradeReady = g => contentReady(curLand(), curArt(), g);
 const gLbs = () => LBS.filter(lbVisible);
 const gTopics = () => TOPICS.filter(t => topicVisible(t.id));
-const subjInArt = s => (s.id === 'sach' ? curArt() === 'gs' : ['geschichte', 'geo', 'bio'].includes(s.id) ? curArt() !== 'gs' : ['physik', 'informatik', 'politik', 'musik', 'kunst', 'religion'].includes(s.id) ? false : true);
+const subjInArt = s => (s.id === 'geschichte' && curLand() === 'by' && curGrade() === 5 ? false : s.id === 'sach' ? curArt() === 'gs' : ['geschichte', 'geo', 'bio'].includes(s.id) ? curArt() !== 'gs' : ['physik', 'informatik', 'politik', 'musik', 'kunst', 'religion'].includes(s.id) ? false : true);
 const schoolLabel = () => `${(LAENDER.find(l => l[0] === curLand()) || [, 'Bayern'])[1]} · ${ARTEN[curArt()]} · ${curGrade()}. Klasse`;
 function setGrade(g) { if (!gradesOf(curArt()).includes(g)) return; U().grade = g; U().at = 'mathe'; save(); closeModal(); sfx('tick'); go('hub'); }
 

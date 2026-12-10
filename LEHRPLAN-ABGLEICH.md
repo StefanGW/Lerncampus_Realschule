@@ -16,9 +16,17 @@ Quellen: LehrplanPLUS Bayern (lehrplanplus.bayern.de) und Kerncurricula Niedersa
 - Informatik in Bayern nur Gymnasium Klasse 6 (neuer Inhalt) und Mittelschule (alter Inhalt, ungeprüft).
 - Gesellschaft/Politik nur Niedersachsen Oberschule/Gesamtschule/Hauptschule; Bayern und Niedersachsen Gymnasium/Realschule haben das Fach in Klasse 5/6 nicht.
 
+## Zweiter Durchgang (10.12.2026, Bayern)
+- Geschichte: Vorgeschichte, Ägypten, Griechenland, Rom und Frühmittelalter sind in Bayern Klasse 6 (Gymnasium und Realschule), nicht Klasse 5. Die Klasse-5-Insel gibt es nur noch für Niedersachsen. Das Hochmittelalter (Burgen, Ritter, Zünfte) fehlt im bayerischen Lehrplan für Klasse 6 und wurde durch Frühmittelalter (Franken, Karl der Große) ersetzt.
+- Biologie: Mensch (Organe) ist in Bayern Klasse 5 (Realschule, Gymnasium); Wirbeltiere und Ökosystem folgen in Klasse 6. Entsprechend verschoben.
+- Englisch: Present Progressive, Simple Past und Modalverben sind in Bayern schon Klasse 5 (neue Insel); in Klasse 6 kommen Present Perfect, will/going to und die Themen USA, London und Medien (neues Thema).
+- Erdkunde: Bayern Realschule 5 und 6 und Gymnasium 5 passen zu den vorhandenen Themen (Orientierung, Deutschland, Europa, Wetter und Klima). Gymnasium Klasse 6 konnte nicht gelesen werden.
+- Deutsch Bayern Realschule 5: passt (Wortarten, Satzglieder, Rechtschreibung, Textarten); Klasse 6 konnte nicht gelesen werden.
+- Bayern Realschule Klasse 6 nutzt weiterhin die ursprünglichen Inhalte und wurde nicht neu abgeglichen.
+
 ## Nicht prüfbar / offen
 - Heimat- und Sachunterricht, Musik, Kunst (Bayern Grundschule): Seiten des LehrplanPLUS waren nicht lesbar.
 - Religion und Werte ist konfessionsneutral und nicht gegen Religion, Ethik oder Werte und Normen geprüft.
 - Niedersachsen Gymnasium/Realschule Mathe 5/6 nur über das Oberschul-Curriculum geprüft.
 - Bayern Realschule: Terme/Gleichungen und Proportionalität (Klasse 6) sind nicht eigens abgedeckt.
-- Fächer Englisch, Geschichte, Erdkunde, Biologie Klasse 5/6 und Deutsch 5/6 wurden in diesem Durchgang nicht abgeglichen.
+- Niedersachsen Englisch, Geschichte, Erdkunde, Biologie, Deutsch Klasse 5/6 sind noch nicht abgeglichen (keine lesbaren Quellen gefunden).
