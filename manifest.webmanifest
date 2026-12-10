@@ -1,7 +1,7 @@
 {
   "name": "Lerncampus",
   "short_name": "Lerncampus",
-  "description": "Lernspiel für die 6. Klasse",
+  "description": "Lernspiel für Grundschule und weiterführende Schulen",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
