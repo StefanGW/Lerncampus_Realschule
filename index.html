@@ -3176,6 +3176,192 @@ TP9('by3s_raum', 'by3s_a', 'Räume und Bayern', 'Alpen-Kap', '🗺️', 'Orienti
 /* geteilte Inseln: Deutsch, Englisch, Sachunterricht (ohne Raum-Insel von Niedersachsen) */
 ['ni3d_a', 'ni3d_b', 'ni4d_a', 'ni4d_b', 'ni4d_c', 'ni3s_b', 'ni4s_a', 'ni4s_b', 'ni4s_c', 'ni3e_a', 'ni4e_a'].forEach(id => { const l = LBS.find(x => x.id === id); l.land = ['ni', 'by']; });
 
+/* ===== Klasse 5/6 weiterführende Schulen: Mathematik und Deutsch =====
+   Niedersachsen: Hauptschule, Realschule, Oberschule, Gymnasium, Gesamtschule. Bayern: Mittelschule, Gymnasium (Realschule 5).
+   Gemeinsamer Kern der Sek-I-Lehrpläne in Klasse 5/6; Realschule Bayern Klasse 6 bleibt bei den vorhandenen eigenen Inseln. */
+/* ---------- Mathe Klasse 5 ---------- */
+function m5_zahlen(diff) {
+  const t = 'sk5_zahlen';
+  if (diff === 0) { const n = rnd(2, 9) * 100000 + rnd(1, 9) * 1000 + rnd(1, 9); return NIM(t, 0, `z0-${n}`, `Wie viele <b>Tausender</b> hat die Zahl <b>${nf(n)}</b>?<br><small>Lies die Zahl bis zur Tausenderstelle.</small>`, Math.floor(n / 1000), ['Teile die Zahl durch 1000 und lass den Rest weg.', 'Die Tausenderstelle steht vor den letzten drei Ziffern.'], `${nf(n)} : 1000 ergibt <b>${Math.floor(n / 1000)}</b> (ohne Rest).`); }
+  if (diff === 1) { const n = rnd(12, 98) * 1000 + rnd(100, 999), s = pick([1000, 10000]); const v = Math.floor(n / s + 0.5) * s; return NIM(t, 1, `z1-${n}-${s}`, `Runde <b>${nf(n)}</b> auf ${s === 1000 ? 'Tausender' : 'Zehntausender'}.`, v, ['Schau auf die Stelle rechts neben der Rundungsstelle.', 'Ab 5 wird aufgerundet.'], `${nf(n)} ≈ <b>${nf(v)}</b>.`); }
+  const k = rnd(0, 1);
+  if (k === 0) { const a = rnd(2, 9), b = rnd(2, 9); return NIM(t, 2, `z2z-${a}-${b}`, `Ein Stadion hat ${b} gleich große Tribünen mit zusammen <b>${nf(a * 1000 * b)}</b> Plätzen. Wie viele Plätze hat eine Tribüne?`, a * 1000, ['Teile die Gesamtzahl durch die Anzahl der Tribünen.', `${nf(a * 1000 * b)} : ${b}`], `${nf(a * 1000 * b)} : ${b} = <b>${nf(a * 1000)}</b>.`); }
+  const a = rnd(100, 900), b = rnd(100, 900); return NIM(t, 2, `z2s-${a}-${b}`, `Welche Zahl entsteht? <b>${a} Tausender + ${b} Einer</b>`, a * 1000 + b, ['Ein Tausender sind 1000 Einer.', 'Setze die Zahl stellengerecht zusammen.'], `${nf(a * 1000)} + ${b} = <b>${nf(a * 1000 + b)}</b>.`);
+}
+function m5_rechnen(diff) {
+  const t = 'sk5_rechnen';
+  if (diff === 0) { const a = rnd(12, 48), b = rnd(3, 9); return NIM(t, 0, `r0-${a}-${b}`, `Rechne: <b>${a} · ${b}</b>`, a * b, ['Zerlege die größere Zahl in Zehner und Einer.', 'Addiere die Teilergebnisse.'], `${a} · ${b} = <b>${a * b}</b>.`); }
+  if (diff === 1) { const k = rnd(0, 1); if (k) { const a = rnd(2, 9), b = rnd(2, 9), c = rnd(2, 9); return NIM(t, 1, `r1p-${a}-${b}-${c}`, `Rechne (Punkt vor Strich): <b>${a} + ${b} · ${c}</b>`, a + b * c, ['Punktrechnung kommt vor Strichrechnung.', `Rechne zuerst ${b} · ${c}.`], `${b} · ${c} = ${b * c}, dann ${a} + ${b * c} = <b>${a + b * c}</b>.`); }
+    const d = rnd(3, 9), q = rnd(12, 60); return NIM(t, 1, `r1d-${d}-${q}`, `Rechne: <b>${nf(d * q)} : ${d}</b>`, q, ['Teile Stelle für Stelle.', `Probe: ${q} · ${d}.`], `${nf(d * q)} : ${d} = <b>${q}</b>.`); }
+  const k = rnd(0, 2);
+  if (k === 0) { const a = rnd(112, 489), b = rnd(12, 39); return NIM(t, 2, `r2m-${a}-${b}`, `Rechne schriftlich: <b>${a} · ${b}</b>`, a * b, [`Rechne ${a} · ${Math.floor(b / 10) * 10} und ${a} · ${b % 10}.`, 'Addiere beide Teilergebnisse.'], `${a * Math.floor(b / 10) * 10} + ${a * (b % 10)} = <b>${a * b}</b>.`); }
+  if (k === 1) { const a = rnd(2, 9), b = rnd(2, 9), c = rnd(2, 9); return NIM(t, 2, `r2k-${a}-${b}-${c}`, `Rechne: <b>(${a} + ${b}) · ${c} − ${a}</b>`, (a + b) * c - a, ['Rechne zuerst die Klammer.', 'Dann Punkt vor Strich.'], `(${a} + ${b}) · ${c} = ${(a + b) * c}; ${(a + b) * c} − ${a} = <b>${(a + b) * c - a}</b>.`); }
+  const d = rnd(11, 29), q = rnd(21, 99); return NIM(t, 2, `r2d-${d}-${q}`, `Rechne schriftlich: <b>${nf(d * q)} : ${d}</b>`, q, ['Schätze erst: wie oft passt der Teiler in die vorderen Stellen?', `Probe: ${q} · ${d}.`], `${nf(d * q)} : ${d} = <b>${q}</b>.`);
+}
+function m5_teiler(diff) {
+  const t = 'sk5_teiler';
+  if (diff === 0) { const n = rnd(2, 9), m = rnd(3, 12); return NIM(t, 0, `t0-${n}-${m}`, `Nenne das <b>${m}.</b> Vielfache von <b>${n}</b>.`, n * m, ['Das ${m}. Vielfache ist ${m} · ${n}.'.replace('${m}', m).replace('${m}', m).replace('${n}', n), 'Rechne mal.'], `${m} · ${n} = <b>${n * m}</b>.`); }
+  if (diff === 1) { const n = pick([12, 18, 20, 24, 28, 30, 36, 40, 42, 48]); const cnt = [1, 2, 3, 4, 6, 8, 9, 12, 14, 15, 18, 20, 21, 24, 28, 30, 36, 40, 42, 48].filter(x => n % x === 0).length; return NIM(t, 1, `t1-${n}`, `Wie viele <b>Teiler</b> hat die Zahl <b>${n}</b>? (Zähle 1 und ${n} mit.)`, cnt, ['Teile durch 1, 2, 3, … und finde alle Paare.', 'Ein Paar bildet zwei Teiler.'], `Die Teiler von ${n}: ${[1, 2, 3, 4, 6, 8, 9, 12, 14, 15, 18, 20, 21, 24, 28, 30, 36, 40, 42, 48].filter(x => n % x === 0).join(', ')}. Das sind <b>${cnt}</b>.`); }
+  const k = rnd(0, 2);
+  if (k === 0) { const a = pick([4, 6, 8, 9, 12]), b = pick([6, 8, 10, 12, 15]); const g = (x, y) => y ? g(y, x % y) : x; const l = a * b / g(a, b); return NIM(t, 2, `t2k-${a}-${b}`, `Bestimme das <b>kleinste gemeinsame Vielfache</b> von ${a} und ${b}.`, l, ['Schreibe die Vielfachen beider Zahlen auf.', 'Das erste gemeinsame ist das kgV.'], `kgV(${a}, ${b}) = <b>${l}</b>.`); }
+  if (k === 1) { const a = pick([12, 18, 24, 30, 36, 48]), b = pick([8, 12, 16, 20, 30, 42]); const g = (x, y) => y ? g(y, x % y) : x; return NIM(t, 2, `t2g-${a}-${b}`, `Bestimme den <b>größten gemeinsamen Teiler</b> von ${a} und ${b}.`, g(a, b), ['Finde alle Teiler beider Zahlen.', 'Nimm den größten gemeinsamen.'], `ggT(${a}, ${b}) = <b>${g(a, b)}</b>.`); }
+  const q = rnd(11, 99); const sum = String(q * 3).split('').reduce((x, y) => x + +y, 0); return NIM(t, 2, `t2q-${q}`, `Berechne die Quersumme von <b>${q * 3}</b>.`, sum, ['Addiere alle Ziffern.', 'Die Quersumme verrät, ob eine Zahl durch 3 teilbar ist.'], `Quersumme von ${q * 3}: <b>${sum}</b>.`);
+}
+function m5_groessen(diff) {
+  const t = 'sk5_groessen';
+  if (diff === 0) { const [a, b, f] = pick([['km', 'm', 1000], ['m', 'cm', 100], ['kg', 'g', 1000], ['t', 'kg', 1000], ['h', 'min', 60], ['l', 'ml', 1000]]), n = rnd(2, 12); return NIM(t, 0, `g0-${a}-${n}`, `Wandle um: <b>${n} ${a} = _ ${b}</b>`, n * f, [`1 ${a} = ${f} ${b}.`, `Rechne ${n} · ${f}.`], `${n} · ${f} = <b>${nf(n * f)}</b>.`); }
+  if (diff === 1) { const [a, b, f] = pick([['km', 'm', 1000], ['kg', 'g', 1000], ['m', 'cm', 100]]), n = rnd(2, 9), d = rnd(1, 9); return NIM(t, 1, `g1-${a}-${n}-${d}`, `Wandle um: <b>${n},${d} ${a} = _ ${b}</b>`, n * f + d * f / 10, [`1 ${a} = ${f} ${b}.`, `0,${d} ${a} sind ${d * f / 10} ${b}.`], `${n * f} + ${d * f / 10} = <b>${nf(n * f + d * f / 10)}</b> ${b}.`); }
+  const k = rnd(0, 1);
+  if (k === 0) { const h = rnd(1, 5), m = rnd(10, 55); return NIM(t, 2, `g2z-${h}-${m}`, `Wie viele Minuten sind <b>${h} h ${m} min</b>?`, h * 60 + m, ['1 h = 60 min.', 'Wandle die Stunden um und addiere.'], `${h} · 60 + ${m} = <b>${h * 60 + m}</b> min.`); }
+  const m = rnd(2, 9) * 100, p = rnd(2, 9); return NIM(t, 2, `g2s-${m}-${p}`, `Eine Packung wiegt <b>${m} g</b>. Wie viele <b>Gramm</b> wiegen ${p} Packungen?`, m * p, ['Gewicht mal Anzahl.', 'Achte auf die Einheit.'], `${m} · ${p} = <b>${nf(m * p)}</b> g.`);
+}
+function m5_geometrie(diff) {
+  const t = 'sk5_geometrie';
+  if (diff === 0) { const a = rnd(3, 15), b = rnd(2, 12); return NIM(t, 0, `ge0-${a}-${b}`, `Ein Rechteck ist <b>${a} cm</b> lang und <b>${b} cm</b> breit. Wie groß ist der <b>Flächeninhalt</b> in cm²?`, a * b, ['Länge mal Breite.', 'Die Einheit ist cm².'], `${a} · ${b} = <b>${a * b}</b> cm².`); }
+  if (diff === 1) { const a = rnd(3, 15), b = rnd(2, 12); return NIM(t, 1, `ge1-${a}-${b}`, `Ein Rechteck ist <b>${a} cm</b> lang und <b>${b} cm</b> breit. Wie groß ist der <b>Umfang</b> in cm?`, 2 * (a + b), ['Umfang = 2 · (a + b).', 'Addiere alle Seiten.'], `2 · (${a} + ${b}) = <b>${2 * (a + b)}</b> cm.`); }
+  const k = rnd(0, 2);
+  if (k === 0) { const a = rnd(2, 9), b = rnd(2, 8), c = rnd(2, 6); return NIM(t, 2, `ge2v-${a}-${b}-${c}`, `Ein Quader ist <b>${a} cm</b> lang, <b>${b} cm</b> breit und <b>${c} cm</b> hoch. Wie groß ist sein <b>Volumen</b> in cm³?`, a * b * c, ['Volumen = Länge · Breite · Höhe.', 'Einheit: cm³.'], `${a} · ${b} · ${c} = <b>${a * b * c}</b> cm³.`); }
+  if (k === 1) { const a = rnd(2, 9), b = rnd(2, 8), c = rnd(2, 6); return NIM(t, 2, `ge2o-${a}-${b}-${c}`, `Ein Quader ist <b>${a} cm</b> lang, <b>${b} cm</b> breit und <b>${c} cm</b> hoch. Wie groß ist seine <b>Oberfläche</b> in cm²?`, 2 * (a * b + a * c + b * c), ['Der Quader hat 3 Paare gleicher Rechtecke.', 'Oberfläche = 2 · (a·b + a·c + b·c).'], `2 · (${a * b} + ${a * c} + ${b * c}) = <b>${2 * (a * b + a * c + b * c)}</b> cm².`); }
+  const w = rnd(40, 110), x = rnd(20, 70); return NIM(t, 2, `ge2w-${w}-${x}`, `Zwei Winkel eines Dreiecks sind <b>${w}°</b> und <b>${x}°</b>. Wie groß ist der dritte Winkel?`, 180 - w - x, ['Die Winkelsumme im Dreieck beträgt 180°.', 'Ziehe beide Winkel von 180° ab.'], `180° − ${w}° − ${x}° = <b>${180 - w - x}°</b>.`);
+}
+/* ---------- Mathe Klasse 6 ---------- */
+function m6_brueche(diff) {
+  const t = 'sk6_brueche';
+  if (diff === 0) { const d = rnd(2, 8), z = rnd(1, d - 1), g = rnd(2, 9) * d; return NIM(t, 0, `b0-${z}-${d}-${g}`, `Berechne <b>${z}/${d}</b> von <b>${g}</b>.`, g / d * z, [`Teile zuerst durch den Nenner ${d}.`, `Multipliziere dann mit dem Zähler ${z}.`], `${g} : ${d} = ${g / d}; ${g / d} · ${z} = <b>${g / d * z}</b>.`); }
+  if (diff === 1) { const d = rnd(2, 6), z = rnd(1, d - 1), f = rnd(2, 5); return NIM(t, 1, `b1-${z}-${d}-${f}`, `Erweitere <b>${z}/${d}</b> mit <b>${f}</b>. Wie lautet der neue <b>Zähler</b>?`, z * f, ['Beim Erweitern mit f werden Zähler und Nenner mal f genommen.', `Zähler: ${z} · ${f}.`], `${z}/${d} = ${z * f}/${d * f}. Neuer Zähler: <b>${z * f}</b>.`); }
+  const k = rnd(0, 2);
+  if (k === 0) { const d = rnd(5, 12), a = rnd(1, 4), b = rnd(1, 4); return NIM(t, 2, `b2a-${a}-${b}-${d}`, `Rechne: <b>${a}/${d} + ${b}/${d} = _/${d}</b>`, a + b, ['Bei gleichem Nenner addierst du nur die Zähler.', 'Der Nenner bleibt gleich.'], `${a} + ${b} = <b>${a + b}</b>, also ${a + b}/${d}.`); }
+  if (k === 1) { const f = rnd(2, 6), z = rnd(1, 5), n = rnd(f * 2, f * 3) ; return NIM(t, 2, `b2k-${f}-${z}-${n}`, `Kürze <b>${z * f}/${n * f}</b> vollständig, soweit es mit ${f} geht. Wie lautet der <b>Zähler</b> nach dem Kürzen mit ${f}?`, z, [`Teile Zähler und Nenner durch ${f}.`, `${z * f} : ${f}`], `${z * f} : ${f} = <b>${z}</b>.`); }
+  const d = rnd(3, 9), g = rnd(2, 8) * d, z = rnd(1, d - 1); return NIM(t, 2, `b2s-${z}-${d}-${g}`, `Ein Tank fasst ${g} Liter. <b>${z}/${d}</b> davon sind voll. Wie viele Liter sind das?`, g / d * z, ['Bruchteil von einer Größe: durch den Nenner teilen, mal den Zähler.', `${g} : ${d}`], `${g} : ${d} · ${z} = <b>${g / d * z}</b> Liter.`);
+}
+function m6_dezimal(diff) {
+  const t = 'sk6_dezimal';
+  if (diff === 0) { const n = rnd(2, 9), d = rnd(1, 9); return NIM(t, 0, `d0-${n}-${d}`, `Wandle um: <b>${n},${d} m = _ cm</b>`, n * 100 + d * 10, ['1 m = 100 cm.', `0,${d} m = ${d * 10} cm.`], `${n} m = ${n * 100} cm; 0,${d} m = ${d * 10} cm. Zusammen <b>${n * 100 + d * 10}</b> cm.`); }
+  if (diff === 1) { const a = rnd(2, 9), b = pick([10, 100, 1000]), d = rnd(1, 9); const v = Math.round((a + d / 10) * b); return NIM(t, 1, `d1-${a}-${d}-${b}`, `Rechne: <b>${a},${d} · ${nf(b)}</b>`, v, [`Das Komma wandert bei · ${b} um ${String(b).length - 1} Stellen nach rechts.`, 'Fülle mit Nullen auf.'], `${a},${d} · ${b} = <b>${nf(v)}</b>.`); }
+  const k = rnd(0, 1);
+  if (k === 0) { const e = rnd(2, 9), c = rnd(1, 9) * 10, n = rnd(2, 5); const tot = Math.round((e + c / 100) * 100) * n; return NIM(t, 2, `d2e-${e}-${c}-${n}`, `Ein Heft kostet <b>${e},${String(c).padStart(2, '0')} €</b>. Wie viele <b>Cent</b> kosten ${n} Hefte?`, tot, ['Rechne erst in Cent um.', 'Dann mal die Anzahl.'], `${e},${String(c).padStart(2, '0')} € = ${e * 100 + c} ct; ${e * 100 + c} · ${n} = <b>${tot}</b> ct.`); }
+  const a = rnd(11, 99), b = rnd(11, 99); return NIM(t, 2, `d2s-${a}-${b}`, `Rechne: <b>${a / 10} + ${b / 10}</b>. Gib das Ergebnis in <b>Zehnteln</b> an (Ergebnis · 10).`, a + b, ['Dezimalzahlen stellengerecht addieren.', 'Komma unter Komma.'], `${a / 10} + ${b / 10} = ${(a + b) / 10}; das sind <b>${a + b}</b> Zehntel.`);
+}
+function m6_geometrie(diff) {
+  const t = 'sk6_geometrie';
+  if (diff === 0) { const a = rnd(2, 9), b = rnd(2, 9); return NIM(t, 0, `g0-${a}-${b}`, `Ein Rechteck ist <b>${a} cm</b> lang und <b>${b} cm</b> breit. Wie groß ist sein <b>Flächeninhalt</b> in cm²?`, a * b, ['Länge mal Breite.', 'Einheit: cm².'], `${a} · ${b} = <b>${a * b}</b> cm².`); }
+  if (diff === 1) { const w = rnd(30, 120), x = rnd(20, 50); return NIM(t, 1, `g1-${w}-${x}`, `Im Dreieck sind zwei Winkel <b>${w}°</b> und <b>${x}°</b> groß. Wie groß ist der dritte?`, 180 - w - x, ['Die Winkelsumme im Dreieck beträgt 180°.', 'Rechne 180° minus die beiden Winkel.'], `180° − ${w}° − ${x}° = <b>${180 - w - x}°</b>.`); }
+  const k = rnd(0, 2);
+  if (k === 0) { const a = rnd(3, 12), h = rnd(2, 10); return NIM(t, 2, `g2d-${a}-${h}`, `Ein Dreieck hat die Grundseite <b>${a * 2} cm</b> und die Höhe <b>${h} cm</b>. Wie groß ist der <b>Flächeninhalt</b> in cm²?`, a * h, ['Dreieck: A = g · h : 2.', 'Rechne erst g · h, dann halbiere.'], `${a * 2} · ${h} : 2 = <b>${a * h}</b> cm².`); }
+  if (k === 1) { const a = rnd(2, 9), b = rnd(2, 9), c = rnd(2, 9); return NIM(t, 2, `g2z-${a}-${b}-${c}`, `Eine L-förmige Figur besteht aus zwei Rechtecken: <b>${a} cm × ${b} cm</b> und <b>${c} cm × ${b} cm</b>. Wie groß ist der gesamte Flächeninhalt in cm²?`, a * b + c * b, ['Berechne beide Rechtecke einzeln.', 'Addiere die Teilflächen.'], `${a * b} + ${c * b} = <b>${a * b + c * b}</b> cm².`); }
+  const w = rnd(2, 9) * 10; return NIM(t, 2, `g2n-${w}`, `Ein Winkel misst <b>${w}°</b>. Wie groß ist sein <b>Nebenwinkel</b>?`, 180 - w, ['Nebenwinkel ergänzen sich zu 180°.', `Rechne 180° − ${w}°.`], `180° − ${w}° = <b>${180 - w}°</b>.`);
+}
+function m6_daten(diff) {
+  const t = 'sk6_daten';
+  if (diff === 0) { const a = rnd(2, 9), b = rnd(2, 9), c = rnd(2, 9); const s = a + b + c; if (s % 3) return m6_daten(0); return NIM(t, 0, `da0-${a}-${b}-${c}`, `Berechne das <b>arithmetische Mittel</b> von <b>${a}, ${b} und ${c}</b>.`, s / 3, ['Addiere alle Werte und teile durch die Anzahl.', `Summe: ${s}.`], `${s} : 3 = <b>${s / 3}</b>.`); }
+  if (diff === 1) { const m = rnd(4, 12), d1 = rnd(1, 3); const arr = [m - d1, m, m + d1, m - 1, m + 1]; return NIM(t, 1, `da1-${arr.join('-')}`, `Berechne den Mittelwert: <b>${arr.join(', ')}</b>.`, m, ['Addiere alle Werte, teile durch 5.', `Summe: ${arr.reduce((x, y) => x + y)}.`], `${arr.reduce((x, y) => x + y)} : 5 = <b>${m}</b>.`); }
+  const k = rnd(0, 1);
+  if (k === 0) { const m = rnd(3, 9), arr = [m - 2, m - 1, m, m + 1, m + 3].sort((x, y) => x - y); return NIM(t, 2, `da2m-${arr.join('-')}`, `Bestimme den <b>Median</b> der Werte: <b>${arr.join(', ')}</b>.`, m, ['Sortiere die Werte.', 'Der mittlere Wert ist der Median.'], `Der mittlere Wert ist <b>${m}</b>.`); }
+  const n = rnd(3, 6), s = rnd(2, 6) * n; return NIM(t, 2, `da2s-${n}-${s}`, `${n} Kinder haben zusammen ${s} Punkte erzielt. Wie viele Punkte hat jedes Kind im <b>Durchschnitt</b>?`, s / n, ['Durchschnitt = Summe : Anzahl.', `${s} : ${n}`], `${s} : ${n} = <b>${s / n}</b>.`);
+}
+function m6_sach(diff) {
+  const t = 'sk6_sach';
+  const S = [
+    () => { const a = rnd(3, 9), b = rnd(12, 45), c = rnd(10, 60); return [`Ein Verein kauft ${a} Trikots für je ${b} € und einen Ball für ${c} €. Wie viel Euro kostet alles?`, a * b + c, `${a} · ${b} + ${c} = ${a * b + c}`]; },
+    () => { const v = rnd(3, 9), t_ = rnd(2, 6) ; return [`Ein Radfahrer fährt ${t_} Stunden lang mit ${v * 4} km/h. Wie viele Kilometer fährt er?`, v * 4 * t_, `${v * 4} · ${t_} = ${v * 4 * t_}`]; },
+    () => { const a = rnd(2, 6), p = rnd(4, 12); return [`${a} Kilogramm Äpfel kosten ${a * p} €. Wie viel kosten 10 Kilogramm?`, 10 * p, `1 kg kostet ${p} €. 10 · ${p} = ${10 * p}`]; },
+    () => { const n = rnd(20, 36), k = rnd(3, 6); return [`${n * k} Schüler werden gleichmäßig auf ${k} Busse verteilt. Wie viele Schüler sind in einem Bus?`, n, `${n * k} : ${k} = ${n}`]; },
+    () => { const a = rnd(2, 5), m = rnd(12, 30); return [`Ein Schwimmbad hat ${a} Bahnen, jede ist ${m} m lang. Anna schwimmt jede Bahn zweimal. Wie viele Meter schwimmt sie insgesamt?`, a * m * 2, `${a} · ${m} · 2 = ${a * m * 2}`]; }
+  ];
+  const [text, v, ex] = pick(S)();
+  return NIM(t, diff, `sa${diff}-${text}`, text, v, ['Lies die Aufgabe genau und notiere, was gegeben und gesucht ist.', 'Schreibe die Rechnung auf.'], `Rechnung: ${ex}. Antwort: <b>${nf(v)}</b>.`);
+}
+
+/* ---------- Deutsch Klasse 5/6 ---------- */
+POOLS9.sk5d_rechtschr = [
+  A('Welches Wort passt: „Ich weiß, ___ du kommst.“', 'dass', ['das', 'daß', 'dasss'], '„dass“ ist eine Konjunktion. Ersetze probeweise durch „dieses“: Geht das nicht, schreibt man „dass“.'),
+  A('Welches Wort passt: „___ Buch gehört mir.“', 'Das', ['Dass', 'Dasß', 'Däs'], 'Hier kannst du „dieses“ einsetzen: Dieses Buch gehört mir.'),
+  A('Welche Schreibweise ist richtig?', 'Fuß', ['Fus', 'Fuss', 'Fuß,'], 'Nach langem Vokal schreibt man ß: der Fuß, die Füße.'),
+  A('Welche Schreibweise ist richtig?', 'Fluss', ['Fluß', 'Flus', 'Fluss mit ß'], 'Nach kurzem Vokal schreibt man ss: der Fluss.'),
+  A('Wie schreibt man richtig?', 'er lernt', ['er lernd', 'er lernnt', 'er lärnt'], 'Verlängern: lernen – er lernt.'),
+  A('Welches Wort wird großgeschrieben?', 'das Laufen', ['laufen (Verb im Satz)', 'schnell', 'weil'], 'Verben werden zu Nomen, wenn ein Artikel davorsteht.'),
+  A('Wie schreibt man richtig?', 'im Freien', ['im freien', 'Im freien', 'im Freien,'], 'Nach „im“ steht hier ein Nomen (das Freie).'),
+  A('Wo steht ein Komma?', 'Ich komme, weil ich Hunger habe.', ['Ich komme weil ich Hunger habe.', 'Ich komme weil, ich Hunger habe.', 'Ich, komme weil ich Hunger habe.'], 'Vor „weil“ steht immer ein Komma.'),
+  A('Wo steht ein Komma?', 'Er sagt, dass er müde ist.', ['Er sagt dass, er müde ist.', 'Er sagt dass er müde ist.', 'Er, sagt dass er müde ist.'], 'Vor „dass“ steht ein Komma.'),
+  A('Wie schreibt man richtig?', 'Tipp', ['Tip', 'Tipp,', 'Tippp'], ''),
+  A('Wie schreibt man richtig?', 'selbstständig', ['selbständigg', 'selpstständig', 'selbststendig'], '')
+];
+POOLS9.sk5d_wortarten = [
+  A('Welche Wortart ist „auf“ in „auf dem Tisch“?', 'Präposition', ['Konjunktion', 'Adjektiv', 'Nomen'], 'Präpositionen sagen, wo oder wann etwas ist.', true),
+  A('Welche Wortart ist „weil“?', 'Konjunktion', ['Präposition', 'Pronomen', 'Verb'], 'Konjunktionen verbinden Sätze.', true),
+  A('Welche Wortart ist „sie“ in „Sie lacht.“?', 'Pronomen', ['Nomen', 'Artikel', 'Adjektiv'], 'Pronomen stehen für Nomen.', true),
+  A('In welchem Fall steht „dem Hund“?', 'Dativ', ['Nominativ', 'Genitiv', 'Akkusativ'], 'Frage: Wem?'),
+  A('In welchem Fall steht „den Ball“ in „Ich sehe den Ball“?', 'Akkusativ', ['Dativ', 'Nominativ', 'Genitiv'], 'Frage: Wen oder was?'),
+  A('Nach welcher Frage fragt der Genitiv?', 'Wessen?', ['Wer?', 'Wem?', 'Wen?'], ''),
+  A('Wie lautet die Mehrzahl von „das Bild“?', 'die Bilder', ['die Bildern', 'die Bilds', 'die Bildes'], ''),
+  A('Wie heißt der Superlativ von „viel“?', 'am meisten', ['am vielsten', 'mehr', 'viel-er'], ''),
+  A('Welche Form ist Plusquamperfekt?', 'Ich hatte gespielt.', ['Ich habe gespielt.', 'Ich spielte.', 'Ich werde spielen.'], 'Es sagt, dass etwas vor einer anderen Vergangenheit geschah.'),
+  A('Welches Wort ist ein Adverb?', 'gestern', ['Tisch', 'schön', 'laufen'], 'Adverbien beschreiben Umstände wie Zeit oder Ort.', false),
+  A('Welches Wort ist ein Pronomen?', 'mein', ['Mauer', 'gehen', 'laut'], '')
+];
+POOLS9.sk5d_satz = [
+  A('Wie viele Hauptsätze hat „Ich lese, und du spielst.“?', '2', ['1', '3', '0'], 'Zwei Hauptsätze, durch „und“ verbunden.'),
+  A('Was ist ein Nebensatz?', 'ein Satz, der von einem Hauptsatz abhängt', ['ein Satz ohne Verb', 'ein Satz mit Fragezeichen', 'ein sehr kurzer Satz'], 'Das Verb steht im Nebensatz am Ende.'),
+  A('Wo steht das Verb im Nebensatz „weil er müde ist“?', 'am Ende', ['am Anfang', 'an zweiter Stelle', 'in der Mitte'], '', false),
+  A('Was ist das Objekt in „Mara liest einen Brief“?', 'einen Brief', ['Mara', 'liest', 'Mara liest'], ''),
+  A('Welches Satzglied ist „gestern“?', 'adverbiale Bestimmung der Zeit', ['Subjekt', 'Prädikat', 'Objekt'], 'Frage: Wann?'),
+  A('Wie nennt man „Er sagte: „Ich komme.““?', 'wörtliche Rede', ['indirekte Rede', 'Frage', 'Befehl'], ''),
+  A('Wie lautet die indirekte Rede von „Er sagt: „Ich bin müde.““?', 'Er sagt, er sei müde.', ['Er sagt: Ich bin müde.', 'Er sagt, ich bin müde.', 'Er sagt, wäre müde.'], 'Die indirekte Rede nutzt oft den Konjunktiv I.'),
+  A('Welches Wort leitet einen Nebensatz ein?', 'obwohl', ['und', 'aber', 'oder'], 'obwohl ist eine unterordnende Konjunktion.'),
+  A('Welche Satzzeichen stehen bei wörtlicher Rede am Anfang und Ende?', 'Anführungszeichen', ['Klammern', 'Gedankenstriche', 'Schrägstriche'], '', true)
+];
+POOLS9.sk5d_texte = [
+  A('Wie nennt man eine kurze Lehrgeschichte mit sprechenden Tieren?', 'Fabel', ['Sage', 'Märchen', 'Anekdote'], 'Fabeln haben meist eine Lehre am Ende.', true),
+  A('Welche Textart erzählt von Zauber und Wundern und beginnt oft mit „Es war einmal“?', 'Märchen', ['Bericht', 'Fabel', 'Nachricht'], '', true),
+  A('Was ist ein Reim?', 'Wörter, die am Ende gleich klingen', ['ein langer Text', 'ein Brief', 'eine Frage'], 'Zum Beispiel: Haus – Maus.'),
+  A('Wie nennt man die Zeilen eines Gedichts?', 'Verse', ['Absätze', 'Kapitel', 'Strophen'], 'Eine Gruppe von Versen heißt Strophe.', true),
+  A('Wie nennt man die Gruppe von Versen in einem Gedicht?', 'Strophe', ['Vers', 'Absatz', 'Kapitel'], '', true),
+  A('Was gehört in die Einleitung einer Erzählung?', 'Figuren, Ort und Zeit', ['das Ende', 'die Lehre', 'nur der Titel'], ''),
+  A('Was ist der Höhepunkt einer Erzählung?', 'die spannendste Stelle', ['der erste Satz', 'der Titel', 'die letzte Zeile'], ''),
+  A('Was beschreibt ein Bericht?', 'was wirklich geschehen ist, sachlich', ['eine erfundene Geschichte', 'ein Gefühl', 'einen Traum'], 'Berichte beantworten die W-Fragen.'),
+  A('In welcher Zeitform schreibt man einen Bericht meistens?', 'Präteritum', ['Futur', 'Präsens immer', 'Plusquamperfekt immer'], '', false)
+];
+/* ---------- Registrierung ---------- */
+const SKART = ['hs', 'real', 'ober', 'gym', 'ges', 'ms'];
+const sklb = (id, land, art, grade, subject, num, name, island, emoji, c1, c2, boss, bemo) => Object.assign({id, num, name, island, emoji, c1, c2, boss: {name: boss, emoji: bemo, minutes: 5, xp: 30}}, {land, art, subject, grade});
+const SKG = [['ni', ['hs', 'real', 'ober', 'gym', 'ges']], ['by', ['ms', 'gym']]];
+LBS.push(
+  sklb('sk5m_a', ['ni', 'by'], SKART, 5, 'mathe', 1, 'Zahlen und Rechnen', 'Zahlen-Archipel', '🔢', '#ffd23c', '#ff7a1a', 'Rechen-Riese', '🗿'),
+  sklb('sk5m_b', ['ni', 'by'], SKART, 5, 'mathe', 2, 'Teiler, Größen und Geometrie', 'Geometrie-Gipfel', '📐', '#6bd1ff', '#2d6bd6', 'Winkel-Wächter', '🛡️'),
+  sklb('sk6m_a', 'ni', ['hs', 'real', 'ober', 'gym', 'ges'], 6, 'mathe', 1, 'Brüche und Dezimalzahlen', 'Bruch-Bucht', '🍕', '#ffd23c', '#ff7a1a', 'Bruch-Boss', '🍕'),
+  sklb('sk6m_b', 'ni', ['hs', 'real', 'ober', 'gym', 'ges'], 6, 'mathe', 2, 'Geometrie, Daten und Sachaufgaben', 'Daten-Düne', '📊', '#6bd1ff', '#2d6bd6', 'Daten-Dino', '🦖'),
+  sklb('sk6m_a_by', 'by', ['ms', 'gym'], 6, 'mathe', 1, 'Brüche und Dezimalzahlen', 'Bruch-Bucht', '🍕', '#ffd23c', '#ff7a1a', 'Bruch-Boss', '🍕'),
+  sklb('sk6m_b_by', 'by', ['ms', 'gym'], 6, 'mathe', 2, 'Geometrie, Daten und Sachaufgaben', 'Daten-Düne', '📊', '#6bd1ff', '#2d6bd6', 'Daten-Dino', '🦖'),
+  sklb('sk5d_a', ['ni', 'by'], SKART, 5, 'deutsch', 1, 'Richtig schreiben und Wortarten', 'Schreib-Schloss', '✏️', '#6bd1ff', '#2d6bd6', 'Fehler-Fürst', '👹'),
+  sklb('sk5d_b', ['ni', 'by'], SKART, 5, 'deutsch', 2, 'Sätze und Texte', 'Text-Tempel', '📖', '#7fe3c8', '#1a9c8c', 'Satz-Sphinx', '🦁')
+);
+TOPICS.push(
+  {id: 'sk5_zahlen', lb: 'sk5m_a', name: 'Große Zahlen', place: 'Millionen-Markt', emoji: '🏦'},
+  {id: 'sk5_rechnen', lb: 'sk5m_a', name: 'Rechenregeln und Verfahren', place: 'Rechenregel-Rast', emoji: '🧮'},
+  {id: 'sk5_teiler', lb: 'sk5m_b', name: 'Teiler und Vielfache', place: 'Teiler-Turm', emoji: '🔑'},
+  {id: 'sk5_groessen', lb: 'sk5m_b', name: 'Größen umrechnen', place: 'Umrechnungs-Ufer', emoji: '🔁'},
+  {id: 'sk5_geometrie', lb: 'sk5m_b', name: 'Flächen, Körper und Winkel', place: 'Quader-Quartier', emoji: '📦'},
+  {id: 'sk6_brueche', lb: 'sk6m_a', name: 'Brüche', place: 'Bruch-Basar', emoji: '🍰'},
+  {id: 'sk6_dezimal', lb: 'sk6m_a', name: 'Dezimalzahlen und Geld', place: 'Komma-Kai', emoji: '💶'},
+  {id: 'sk6_geometrie', lb: 'sk6m_b', name: 'Dreiecke, Flächen und Winkel', place: 'Dreiecks-Delta', emoji: '🔺'},
+  {id: 'sk6_daten', lb: 'sk6m_b', name: 'Mittelwert und Median', place: 'Mittelwert-Mesa', emoji: '📈'},
+  {id: 'sk6_sach', lb: 'sk6m_b', name: 'Sachaufgaben', place: 'Sachaufgaben-Strand', emoji: '🏖️'},
+  {id: 'sk6_brueche_by', lb: 'sk6m_a_by', name: 'Brüche', place: 'Bruch-Basar', emoji: '🍰'},
+  {id: 'sk6_dezimal_by', lb: 'sk6m_a_by', name: 'Dezimalzahlen und Geld', place: 'Komma-Kai', emoji: '💶'},
+  {id: 'sk6_geometrie_by', lb: 'sk6m_b_by', name: 'Dreiecke, Flächen und Winkel', place: 'Dreiecks-Delta', emoji: '🔺'},
+  {id: 'sk6_daten_by', lb: 'sk6m_b_by', name: 'Mittelwert und Median', place: 'Mittelwert-Mesa', emoji: '📈'},
+  {id: 'sk6_sach_by', lb: 'sk6m_b_by', name: 'Sachaufgaben', place: 'Sachaufgaben-Strand', emoji: '🏖️'},
+  {id: 'sk5d_rechtschr', lb: 'sk5d_a', name: 'dass/das, ss/ß und Kommas', place: 'Komma-Kanal', emoji: '✏️'},
+  {id: 'sk5d_wortarten', lb: 'sk5d_a', name: 'Wortarten und Fälle', place: 'Fälle-Fjord', emoji: '🔤'},
+  {id: 'sk5d_satz', lb: 'sk5d_b', name: 'Satzglieder und Nebensätze', place: 'Nebensatz-Nische', emoji: '🧱'},
+  {id: 'sk5d_texte', lb: 'sk5d_b', name: 'Textarten und Gedichte', place: 'Märchen-Mühle', emoji: '📜'}
+);
+Object.assign(GEN, {sk5_zahlen: m5_zahlen, sk5_rechnen: m5_rechnen, sk5_teiler: m5_teiler, sk5_groessen: m5_groessen, sk5_geometrie: m5_geometrie,
+  sk6_brueche: d => m6_brueche(d), sk6_dezimal: d => m6_dezimal(d), sk6_geometrie: d => m6_geometrie(d), sk6_daten: d => m6_daten(d), sk6_sach: d => m6_sach(d)});
+/* Bayern-Kopien: gleiche Generatoren, Topic-ID _by, Task-Topic wird umgeschrieben */
+['brueche', 'dezimal', 'geometrie', 'daten', 'sach'].forEach(k => { GEN['sk6_' + k + '_by'] = d => { const t = GEN['sk6_' + k](d); t.topic = 'sk6_' + k + '_by'; return t; }; });
+['rechtschr', 'wortarten', 'satz', 'texte'].forEach(k => { const id = 'sk5d_' + k; GEN[id] = pg(id, {rechtschr: 'Achte auf die Regel und lies den Satz laut.', wortarten: 'Frage nach dem Fall oder dem Zweck des Wortes.', satz: 'Frage nach dem Satzglied.', texte: 'Denke an die Merkmale der Textart.'}[k]); });
+
 
 function generate(topic, diff, st) {
   const recent = (st && st.recent && st.recent[topic]) || [];
