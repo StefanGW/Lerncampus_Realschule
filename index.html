@@ -5372,6 +5372,9 @@ const LAENDER = [['bw', 'Baden-Württemberg'], ['by', 'Bayern'], ['be', 'Berlin'
 const ARTEN = {gs: 'Grundschule', ms: 'Mittelschule', hs: 'Hauptschule', real: 'Realschule', ober: 'Oberschule', gym: 'Gymnasium', ges: 'Gesamtschule', sek: 'Sekundarschule', wrs: 'Werkrealschule', gms: 'Gemeinschaftsschule'};
 const LAND_ARTEN = {by: ['gs', 'ms', 'real', 'gym'], ni: ['gs', 'hs', 'real', 'ober', 'gym', 'ges'], nw: ['gs', 'hs', 'real', 'sek', 'gym', 'ges'], bw: ['gs', 'wrs', 'real', 'gym', 'gms']};
 const artenOf = land => LAND_ARTEN[land] || ['gs', 'real', 'gym'];
+const artReady = (land, art) => [1,2,3,4,5,6,7,8,9,10].some(g => contentReady(land, art, g));
+const artenReady = land => artenOf(land).filter(a => artReady(land, a));
+const gradesReady = (land, art) => gradesOf(art).filter(g => contentReady(land, art, g));
 const gradesOf = art => (art === 'gs' ? [1, 2, 3, 4] : [5, 6, 7, 8, 9, 10]);
 const curLand = () => (LAENDER.some(l => l[0] === U().land) ? U().land : 'by');
 const curArt = () => { const a = artenOf(curLand()); return a.includes(U().art) ? U().art : (a.includes('real') ? 'real' : a[0]); };
@@ -5395,13 +5398,13 @@ function schoolDialog() { _sc = {land: curLand(), art: curArt(), grade: curGrade
 function gradeDialog() { schoolDialog(); }
 function schoolSet(k, v) { _sc[k] = k === 'grade' ? +v : v; schoolRender(); }
 function schoolRender() {
-  const c = _sc, arts = artenOf(c.land); if (!arts.includes(c.art)) c.art = arts.includes('real') ? 'real' : arts[0];
-  if (!gradesOf(c.art).includes(c.grade)) c.grade = c.art === 'gs' ? 3 : 6;
+  const c = _sc; if (!landReady(c.land)) c.land = 'by'; const arts = artenReady(c.land); if (!arts.includes(c.art)) c.art = arts.includes('real') ? 'real' : arts[0];
+  const grs = gradesReady(c.land, c.art); if (!grs.includes(c.grade)) c.grade = grs.includes(6) ? 6 : grs.includes(3) ? 3 : grs[0];
   const rd = contentReady(c.land, c.art, c.grade), n = TOPICS.filter(t => { const l = LBS.find(x => x.id === t.lb); return l && lbMatch(l, c.land, c.art, c.grade); }).length;
   showModal(`<h2>🏫 Schule wählen</h2><p class="sub">Bundesland, Schulart und Klasse bestimmen die Inhalte nach dem jeweiligen Lehrplan.</p>
-   <p style="text-align:left;margin:6px 0 2px"><b>Bundesland</b></p><select class="schsel" onchange="schoolSet('land',this.value)" aria-label="Bundesland">${LAENDER.map(l => `<option value="${l[0]}" ${c.land === l[0] ? 'selected' : ''}>${l[1]}${landReady(l[0]) ? ' ✔' : ''}</option>`).join('')}</select>
+   <p style="text-align:left;margin:6px 0 2px"><b>Bundesland</b></p><select class="schsel" onchange="schoolSet('land',this.value)" aria-label="Bundesland">${LAENDER.filter(l => landReady(l[0])).map(l => `<option value="${l[0]}" ${c.land === l[0] ? 'selected' : ''}>${l[1]}</option>`).join('')}</select>
    <p style="text-align:left;margin:10px 0 2px"><b>Schulart</b></p><div class="chips">${arts.map(a => `<button class="chip ${c.art === a ? 'sel' : ''}" onclick="schoolSet('art','${a}')">${ARTEN[a]}</button>`).join('')}</div>
-   <p style="text-align:left;margin:10px 0 2px"><b>Klasse</b></p><div class="chips">${gradesOf(c.art).map(g => `<button class="chip ${c.grade === g ? 'sel' : ''}" onclick="schoolSet('grade',${g})">${g}${contentReady(c.land, c.art, g) ? ' ✔' : ''}</button>`).join('')}</div>
+   <p style="text-align:left;margin:10px 0 2px"><b>Klasse</b></p><div class="chips">${grs.map(g => `<button class="chip ${c.grade === g ? 'sel' : ''}" onclick="schoolSet('grade',${g})">${g}</button>`).join('')}</div>
    <p class="${rd ? 'ev' : 'sub'}" style="margin-top:10px">${rd ? `✔ ${n} Orte vorhanden` : 'Für diese Auswahl kommen die Inhalte mit einem Update.'}</p>
    <div class="btnrow"><button class="btn big sun" data-default onclick="schoolApply()">Übernehmen</button><button class="btn plain" onclick="closeModal()">Abbrechen</button></div>`);
 }
