@@ -4091,6 +4091,79 @@ TPX('z_re_sek', 'zr_sek', 'Weltreligionen', 'Weltkreis-Warte', '🌍', 'Denke an
   TPX('sk6e_land_by', 'sk6e_a_by', 'USA, London und Medien', 'Metropolis-Meer', '🗽', 'Denke an Länder, Städte und Medien.');
 }
 
+/* ===== Niedersachsen-Abgleich: Erdkunde Gymnasium, Haus-/Nutztiere, Entdeckungen ===== */
+{
+  const L = id => LBS.find(l => l.id === id);
+  // Erdkunde NI: Gymnasium 5/6 = Orientierung, Wirtschaften, Formende Kräfte der Natur (Europa/Klima erst später)
+  L('sk6geo_a').art = ['hs', 'real', 'ober', 'ges'];
+  LBS.push(sklb('sk6geo_ni_gym', ['ni'], ['gym'], [5, 6], 'geo', 2, 'Wirtschaft und Kräfte der Natur', 'Vulkan-Insel', '🌋', '#ffb36b', '#c4501a', 'Magma-Monster', '🌋'));
+  TPX('sk6geo_orient_ni', 'sk6geo_ni_gym', 'Orientierung und Karten', 'Kompass-Kap', '🧭', 'Denke an Gradnetz und Maßstab.', 'sk5geo_orient');
+  POOLS9.sk6geo_wirtschaft = [
+    A('Zu welchem Wirtschaftssektor gehört die Landwirtschaft?', 'zum primären Sektor', ['zum sekundären Sektor', 'zum tertiären Sektor', 'zu keinem Sektor'], '', true),
+    A('Was gehört zum sekundären Sektor?', 'Industrie und Handwerk', ['Landwirtschaft', 'Handel', 'Tourismus'], ''),
+    A('Was gehört zum tertiären Sektor?', 'Dienstleistungen wie Handel und Tourismus', ['Bergbau', 'Fischerei', 'Fabrikarbeit'], ''),
+    A('Zu welchem Sektor zählt die Arbeit in einer Autofabrik?', 'zum sekundären Sektor', ['zum primären Sektor', 'zum tertiären Sektor', 'zum Hobbysektor'], ''),
+    A('Zu welchem Sektor zählt der Beruf Lehrerin?', 'zum tertiären Sektor', ['zum primären Sektor', 'zum sekundären Sektor', 'zu keinem'], ''),
+    A('Wie nennt man Menschen, die täglich vom Umland zur Arbeit in die Stadt fahren?', 'Pendler', ['Touristen', 'Nomaden', 'Siedler'], '', true),
+    A('Welche Grundfunktion gehört zum Daseinsbedürfnis „Wohnen"?', 'ein Zuhause haben', ['Rohstoffe fördern', 'Waren exportieren', 'Berge besteigen'], ''),
+    A('Wie heißt der Wirtschaftszweig, der Reisende versorgt?', 'Tourismus', ['Bergbau', 'Forstwirtschaft', 'Fischerei'], ''),
+    A('Was wird beim Ackerbau angebaut?', 'Getreide und Kartoffeln', ['Kühe', 'Hühner', 'Schweine'], ''),
+    A('Was ist Viehzucht?', 'Aufzucht von Nutztieren', ['Anbau von Weizen', 'Abbau von Kohle', 'Bau von Häusern'], ''),
+    A('Was bedeutet „Stadt-Umland-Beziehung"?', 'Stadt und umliegende Orte sind durch Arbeit, Einkauf und Verkehr verbunden', ['Stadt und Land haben nichts miteinander zu tun', 'Die Stadt liegt immer am Meer', 'Umland ist ein anderes Wort für Wald'], ''),
+    A('Warum ist guter Boden für die Landwirtschaft wichtig?', 'Pflanzen wachsen dort besser', ['Tiere brauchen keinen Stall', 'Straßen werden billiger', 'Es regnet dann nie'], '')
+  ];
+  TPX('sk6geo_wirtschaft', 'sk6geo_ni_gym', 'Leben und Wirtschaften', 'Markt-Meer', '🏭', 'Denke an die drei Wirtschaftssektoren.');
+  POOLS9.sk6geo_natur = [
+    A('Wie nennt man die Lehre von den bewegten Platten der Erdkruste?', 'Plattentektonik', ['Photosynthese', 'Gezeitenlehre', 'Wetterkunde'], '', true),
+    A('Wie heißen die Schichten der Erde von außen nach innen?', 'Erdkruste, Erdmantel, Erdkern', ['Erdkern, Erdkruste, Erdmantel', 'Erdmantel, Erdkern, Erdkruste', 'Kruste, Kern, Wolke'], ''),
+    A('Wie nennt man glühend flüssiges Gestein im Erdinneren?', 'Magma', ['Lava im Meer', 'Granit', 'Sand'], ''),
+    A('Wie heißt das Magma, wenn es aus einem Vulkan fließt?', 'Lava', ['Asche', 'Kruste', 'Gletscher'], '', true),
+    A('Wie heißt das Gerät, das Erdbeben aufzeichnet?', 'Seismograph', ['Barometer', 'Thermometer', 'Kompass'], ''),
+    A('Wodurch entsteht oft ein Tsunami?', 'durch ein Seebeben', ['durch starken Wind', 'durch Vollmond', 'durch Regen'], ''),
+    A('Wie nennt man die vulkanreiche Zone rund um den Pazifik?', 'Pazifischer Feuerring', ['Wüstengürtel', 'Eisring', 'Äquatorband'], ''),
+    A('Wie entstehen Faltengebirge?', 'Platten schieben sich zusammen und falten das Gestein auf', ['Wind bläst Sand auf', 'Regen türmt Steine', 'Pflanzen heben den Boden'], ''),
+    A('Welche Talform formt ein Gletscher?', 'ein U-Tal', ['ein Kerbtal', 'eine Schlucht', 'ein Delta'], ''),
+    A('Wie schützt man Häuser in Erdbebengebieten?', 'durch erdbebensichere Bauweise', ['durch dickere Fensterscheiben', 'durch Bäume ums Haus', 'gar nicht'], ''),
+    A('Welche Gesteinsgruppe entsteht beim Erkalten von Magma?', 'Magmatite', ['Sedimente', 'Fossilien', 'Kalk aus Muscheln'], ''),
+    A('Was versteht man unter dem Kreislauf des Wassers?', 'Verdunsten, Kondensieren, Niederschlag und Abfließen', ['Wasser fließt nur bergab', 'Wasser verschwindet im Boden', 'Wasser wird im Meer verbraucht'], '')
+  ];
+  TPX('sk6geo_natur', 'sk6geo_ni_gym', 'Formende Kräfte der Natur', 'Beben-Berg', '🌋', 'Denke an Platten, Vulkane und Erdbeben.');
+  // Biologie: Haus- und Nutztiere (NI: Hund, Katze, Nagetiere, Rind, Schwein, Huhn; BY Realschule 5: Nutztiere)
+  POOLS9.sk5b_haus = [
+    A('Von welchem Wildtier stammt der Haushund ab?', 'vom Wolf', ['vom Fuchs', 'vom Bär', 'vom Luchs'], '', true),
+    A('Von welchem Wildtier stammt das Hausschwein ab?', 'vom Wildschwein', ['vom Hirsch', 'vom Dachs', 'vom Reh'], ''),
+    A('Von welchem Tier stammt die Hauskatze ab?', 'von der Falbkatze', ['vom Löwen', 'vom Luchs', 'vom Marder'], ''),
+    A('Was ist das Besondere an den Nagezähnen eines Meerschweinchens?', 'Sie wachsen ein Leben lang nach', ['Sie fallen im Winter aus', 'Sie sind aus Metall', 'Sie sind hohl'], ''),
+    A('Wozu braucht ein Meerschweinchen Heu und Zweige?', 'um die Zähne abzunutzen', ['zum Spielen mit dem Besitzer', 'für den Schlaf im Winter', 'damit es nicht friert'], ''),
+    A('Warum sollte man Meerschweinchen nicht allein halten?', 'Sie sind gesellige Tiere', ['Sie sind Raubtiere', 'Sie fressen sonst nichts', 'Sie werden zu groß'], ''),
+    A('Was ist Qualzucht?', 'Zucht, bei der Tiere durch bestimmte Merkmale leiden', ['Zucht von besonders schnellen Tieren', 'Zucht von Wildtieren in der Natur', 'Haltung ohne Stall'], '', true),
+    A('Was können Katzen mit ihren Krallen tun?', 'sie einziehen', ['sie abwerfen', 'sie färben', 'sie verlängern'], ''),
+    A('Was frisst ein Rind?', 'Gras und Heu', ['Fleisch', 'Fisch', 'Insekten'], ''),
+    A('Was ist ein Schwein im Hinblick auf die Nahrung?', 'ein Allesfresser', ['ein reiner Pflanzenfresser', 'ein reiner Fleischfresser', 'ein Blütenfresser'], ''),
+    A('Was liefert das Huhn dem Menschen?', 'Eier und Fleisch', ['Milch und Wolle', 'Honig und Wachs', 'Leder und Pelz'], ''),
+    A('Welche Zähne sind beim Hund besonders kräftig?', 'die Reißzähne', ['die Nagezähne', 'die Mahlzähne eines Rindes', 'die Stoßzähne'], ''),
+    A('Was gehört zur artgerechten Haltung eines Haustiers?', 'passendes Futter, Platz und Beschäftigung', ['nur ein Käfig', 'Futter, wenn man Lust hat', 'ein Körbchen genügt'], '')
+  ];
+  TPX('sk5b_haus', 'sk5b_a', 'Haus- und Nutztiere', 'Hof-Hügel', '🐄', 'Denke an Wildform und artgerechte Haltung.');
+  // Geschichte NI: Entdeckungen und neues Weltbild (Oberschule, Gymnasium Spätmittelalter/1492)
+  POOLS9.sk6g_entdeck = [
+    A('In welchem Jahr erreichte Kolumbus Amerika?', '1492', ['1066', '1789', '1914'], '', true),
+    A('Wohin wollte Kolumbus eigentlich segeln?', 'nach Indien', ['nach Afrika', 'zum Nordpol', 'nach Australien'], ''),
+    A('Welcher Seefahrer fand 1498 den Seeweg nach Indien um Afrika?', 'Vasco da Gama', ['Marco Polo', 'Cäsar', 'Karl der Große'], ''),
+    A('Wessen Expedition umsegelte erstmals die Erde?', 'die von Magellan', ['die von Kolumbus', 'die von Gutenberg', 'die von Kopernikus'], ''),
+    A('Wer erfand um 1450 den Buchdruck mit beweglichen Lettern?', 'Johannes Gutenberg', ['Leonardo da Vinci', 'Martin Luther', 'Galileo Galilei'], '', true),
+    A('Was besagt das neue Weltbild von Kopernikus?', 'Die Sonne steht im Mittelpunkt', ['Die Erde ist eine Scheibe', 'Der Mond steht im Mittelpunkt', 'Die Erde steht still im Mittelpunkt'], ''),
+    A('Was bedeutet das Wort „Renaissance"?', 'Wiedergeburt', ['Reise', 'Revolution', 'Reichtum'], ''),
+    A('Was steht beim Humanismus im Mittelpunkt?', 'der Mensch', ['der Ritter', 'der Kaiser', 'die Burg'], ''),
+    A('Wer eroberte das Reich der Azteken?', 'Hernán Cortés', ['Francisco Pizarro', 'Kolumbus', 'Magellan'], ''),
+    A('Wie hieß die Hauptstadt der Azteken?', 'Tenochtitlan', ['Rom', 'Athen', 'Machu Picchu'], ''),
+    A('Welches Gerät half den Seefahrern bei der Orientierung?', 'der Kompass', ['das Fernrohr von heute', 'die Schreibmaschine', 'die Uhr mit Zeigern'], ''),
+    A('Wer war ein berühmter Universalgelehrter der Renaissance?', 'Leonardo da Vinci', ['Karl der Große', 'Tacitus', 'Perikles'], ''),
+    A('Welche Folge hatten die Eroberungen für die Menschen Amerikas?', 'Viele wurden unterworfen, versklavt und starben an eingeschleppten Krankheiten', ['Sie wurden reich', 'Nichts änderte sich', 'Sie wanderten nach Europa aus'], '')
+  ];
+  TPX('sk6g_entdeck', 'sk6g_a', 'Entdeckungen und neues Weltbild', 'Entdecker-Eiland', '⛵', 'Denke an Kolumbus und den Buchdruck.');
+}
+
 
 function generate(topic, diff, st) {
   const recent = (st && st.recent && st.recent[topic]) || [];

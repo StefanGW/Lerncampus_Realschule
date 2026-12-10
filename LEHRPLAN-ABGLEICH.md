@@ -30,3 +30,16 @@ Quellen: LehrplanPLUS Bayern (lehrplanplus.bayern.de) und Kerncurricula Niedersa
 - Niedersachsen Gymnasium/Realschule Mathe 5/6 nur über das Oberschul-Curriculum geprüft.
 - Bayern Realschule: Terme/Gleichungen und Proportionalität (Klasse 6) sind nicht eigens abgedeckt.
 - Niedersachsen Englisch, Geschichte, Erdkunde, Biologie, Deutsch Klasse 5/6 sind noch nicht abgeglichen (keine lesbaren Quellen gefunden).
+
+## Runde 3: Niedersachsen (Kerncurricula 5/6)
+
+Geprüft: Geschichte (Gymnasium, Oberschule), Erdkunde (Gymnasium, Realschule), Biologie (Realschule), Deutsch (Gymnasium), Englisch (Realschule).
+
+Geändert:
+- Erdkunde Gymnasium: Europa und Klima stehen dort erst in 7/8. Neue Insel "Wirtschaft und Kräfte der Natur" (Orientierung, Wirtschaftssektoren, Plattentektonik, Vulkane, Erdbeben). Europa/Klima bleibt für Hauptschule, Realschule, Oberschule, Gesamtschule.
+- Biologie: neues Thema "Haus- und Nutztiere" (Hund, Katze, Nagetiere, Rind, Schwein, Huhn; auch Bayern Realschule 5).
+- Geschichte Klasse 6: neues Thema "Entdeckungen und neues Weltbild" (Oberschule, Gymnasium Spätmittelalter/1492).
+
+Bestätigt ohne Änderung: Geschichte Vorgeschichte/Ägypten/Griechenland/Rom/Mittelalter, Deutsch (Wortarten, Satzglieder, Satzgefüge, Rechtschreibung), Biologie Tiere/Pflanzen/Nahrungsketten.
+
+Nicht eindeutig prüfbar: Englisch Realschule nennt bis Ende 6 nur Niveau A1 ohne Zeitformen; Zeitformen in Klasse 6 folgen dem üblichen Schulbuch. Die Zuordnung einzelner Punkte zu Klasse 5 oder 6 ist in den PDFs teils nicht erkennbar.
