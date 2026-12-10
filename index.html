@@ -3472,6 +3472,161 @@ TPX('sk6d_zeiten_by', 'sk6d_a_by', 'Zeitformen und Steigerung', 'Zeiten-Zinne', 
 TPX('sk6d_satz_by', 'sk6d_a_by', 'Satzgefüge und Konjunktionen', 'Gefüge-Garten', '🧱', 'Welche Konjunktion passt zum Sinn?', 'sk6d_satz');
 TPX('sk6d_texte_by', 'sk6d_b_by', 'Stilmittel und Textarten', 'Metaphern-Markt', '🎨', 'Achte auf „wie“ und auf Bilder.', 'sk6d_texte');
 
+/* ===== Klasse 5/6: Geschichte, Erdkunde, Biologie für Niedersachsen und Bayern (ohne Realschule Bayern Klasse 6) ===== */
+POOLS9.sk5g_vor = [
+  A('Wie nennt man die Zeit, aus der es keine Schrift gibt?', 'Vorgeschichte', ['Neuzeit', 'Mittelalter', 'Antike'], '', true),
+  A('Wovon lebten die Menschen in der Altsteinzeit?', 'Jagen und Sammeln', ['Ackerbau', 'Handel mit Geld', 'Fabrikarbeit'], ''),
+  A('Was änderte sich in der Jungsteinzeit?', 'Die Menschen wurden sesshaft und betrieben Ackerbau.', ['Sie erfanden das Auto.', 'Sie bauten Burgen.', 'Sie lebten nur in Höhlen.'], ''),
+  A('Was ist eine schriftliche Quelle?', 'ein alter Brief', ['ein Spielfilm', 'ein Roman von heute', 'ein Foto von morgen'], ''),
+  A('Was untersuchen Archäologen?', 'Funde im Boden', ['das Wetter', 'Sternbilder', 'Tierstimmen'], ''),
+  A('Was ist ein Fund aus Stein, mit dem man schneiden konnte?', 'Faustkeil', ['Pflug', 'Schwert aus Stahl', 'Kompass'], ''),
+  A('Wie nennt man Menschen, die ihren Wohnort oft wechseln?', 'Nomaden', ['Bauern', 'Bürger', 'Ritter'], '', true),
+  A('Was bedeutet „v. Chr.“?', 'vor Christi Geburt', ['vor Christian', 'Volk Chronik', 'vorbei Chronik'], ''),
+  A('Aus welchem Material waren Werkzeuge in der Bronzezeit?', 'Bronze', ['Plastik', 'Glas', 'Papier'], 'Bronze ist eine Mischung aus Kupfer und Zinn.', true)
+];
+POOLS9.sk5g_antike = [
+  A('An welchem Fluss entstand das alte Ägypten?', 'Nil', ['Rhein', 'Donau', 'Tiber'], '', true),
+  A('Wie hießen die Herrscher des alten Ägypten?', 'Pharaonen', ['Kaiser', 'Könige von Rom', 'Ritter'], '', true),
+  A('Wofür baute man die Pyramiden?', 'als Grabstätten für Pharaonen', ['als Wohnhäuser', 'als Marktplätze', 'als Schulen'], ''),
+  A('Wie hieß die Schrift der Ägypter?', 'Hieroglyphen', ['Runen', 'Keilschrift', 'Lateinisch'], '', true),
+  A('Wie nannte man in Griechenland eine Stadt mit eigener Regierung?', 'Polis', ['Imperium', 'Provinz', 'Kolonie'], '', true),
+  A('Was fand in Olympia statt?', 'sportliche Wettkämpfe', ['Theaterstücke', 'Ernten', 'Märkte'], 'Die Olympischen Spiele begannen im Jahr 776 v. Chr.'),
+  A('Wie heißt die Regierungsform „Herrschaft des Volkes“?', 'Demokratie', ['Monarchie', 'Diktatur', 'Anarchie'], 'In Athen entstand die erste Demokratie.', true),
+  A('Welche Stadt war die Hauptstadt des antiken Griechenlands mit der Akropolis?', 'Athen', ['Rom', 'Sparta', 'Kairo'], '', true)
+];
+POOLS9.sk6g_rom = [
+  A('Welche Stadt war das Zentrum des Römischen Reiches?', 'Rom', ['Athen', 'Kairo', 'Paris'], '', true),
+  A('Wie nannte man die Soldaten Roms?', 'Legionäre', ['Gladiatoren', 'Pharaonen', 'Ritter'], '', true),
+  A('Was bauten die Römer, um Wasser in die Städte zu bringen?', 'Aquädukte', ['Pyramiden', 'Burgen', 'Dämme für Schiffe'], ''),
+  A('Wie hieß die römische Grenzbefestigung in Germanien?', 'Limes', ['Mauer von China', 'Atlantikwall', 'Hadrianswall'], 'Der Limes führte durch das heutige Bayern und Hessen.', true),
+  A('Welche Sprache sprachen die Römer?', 'Latein', ['Griechisch', 'Deutsch', 'Englisch'], '', true),
+  A('Wo kämpften Gladiatoren?', 'im Amphitheater', ['im Rathaus', 'auf dem Feld', 'in der Kirche'], ''),
+  A('Wie hießen die ersten Römer, die eine Stadt gegründet haben sollen?', 'Romulus und Remus', ['Caesar und Brutus', 'Nero und Titus', 'Remus und Rolf'], 'Das ist eine Sage.'),
+  A('Wer war der erste römische Kaiser?', 'Augustus', ['Nero', 'Caesar', 'Trajan'], '', true)
+];
+POOLS9.sk6g_mittelalter = [
+  A('Wie nennt man die Zeit etwa von 500 bis 1500?', 'Mittelalter', ['Antike', 'Neuzeit', 'Steinzeit'], '', true),
+  A('Wo wohnte ein Ritter?', 'auf einer Burg', ['in einem Tempel', 'in einer Höhle', 'in einer Fabrik'], ''),
+  A('Wie hieß ein Bauer, der dem Grundherrn gehörte?', 'Höriger', ['Pharao', 'Senator', 'Legionär'], 'Hörige durften das Land nicht verlassen.'),
+  A('Was ist eine Zunft?', 'Zusammenschluss von Handwerkern', ['ein Ritterorden', 'eine Burg', 'ein Gericht'], ''),
+  A('Wer galt im Mittelalter als höchster weltlicher Herrscher im Reich?', 'der König oder Kaiser', ['der Bürgermeister', 'der Papst allein', 'der Zunftmeister'], ''),
+  A('Was lernte ein Junge, der Ritter werden wollte?', 'Reiten und kämpfen', ['Lesen im Internet', 'Autofahren', 'Fliegen'], ''),
+  A('Wie nennt man Gebäude, in denen Mönche lebten?', 'Kloster', ['Burg', 'Zunfthaus', 'Rathaus'], '', true),
+  A('Was erfand Johannes Gutenberg etwa 1450?', 'den Buchdruck mit beweglichen Lettern', ['das Pulver', 'den Kompass', 'die Uhr'], '')
+];
+POOLS9.sk5geo_orient = [
+  A('Wie viele Kontinente zählt man meist?', '7', ['5', '9', '12'], 'Afrika, Antarktika, Asien, Australien/Ozeanien, Europa, Nordamerika, Südamerika.'),
+  A('Welcher Kontinent ist der größte?', 'Asien', ['Afrika', 'Europa', 'Nordamerika'], '', true),
+  A('Welcher Ozean liegt zwischen Europa und Amerika?', 'Atlantik', ['Pazifik', 'Indischer Ozean', 'Nordpolarmeer'], '', true),
+  A('Wie nennt man die Linie bei 0° Breite?', 'Äquator', ['Nullmeridian', 'Wendekreis', 'Polarkreis'], '', true),
+  A('Wie heißen die Linien, die von Pol zu Pol laufen?', 'Längenkreise (Meridiane)', ['Breitenkreise', 'Äquatorlinien', 'Höhenlinien'], ''),
+  A('Was zeigt der Maßstab 1 : 100 000?', '1 cm auf der Karte sind 1 km in Wirklichkeit.', ['1 cm sind 10 m.', '1 cm sind 100 km.', '1 cm sind 100 m.'], ''),
+  A('Wie nennt man Linien auf Karten, die Orte gleicher Höhe verbinden?', 'Höhenlinien', ['Breitenkreise', 'Grenzlinien', 'Flüsse'], '', true),
+  A('Wie viele Bundesländer hat Deutschland?', '16', ['12', '10', '20'], ''),
+  A('Wie heißt die Hauptstadt Deutschlands?', 'Berlin', ['München', 'Hamburg', 'Bonn'], '', true)
+];
+POOLS9.sk5geo_land = [
+  A('Wie heißt das Gebirge im Süden Deutschlands?', 'Alpen', ['Harz', 'Eifel', 'Sauerland'], '', true),
+  A('An welchem Meer liegt Norddeutschland?', 'Nordsee und Ostsee', ['Mittelmeer', 'Schwarzes Meer', 'Rotes Meer'], ''),
+  A('Wie nennt man die Gezeiten an der Nordsee?', 'Ebbe und Flut', ['Hoch und Tief', 'Berg und Tal', 'Eis und Schnee'], '', false),
+  A('Welcher Fluss ist der längste in Deutschland?', 'Rhein', ['Elbe', 'Donau', 'Weser'], 'Der Rhein ist in Deutschland der längste Strom.', true),
+  A('Wie nennt man das flache Land im Norden Deutschlands?', 'Norddeutsches Tiefland', ['Mittelgebirge', 'Hochgebirge', 'Alpenvorland'], ''),
+  A('Was ist ein Mittelgebirge?', 'ein Gebirge mit abgerundeten Bergen bis etwa 1500 m', ['ein Berg über 4000 m', 'ein Fluss', 'eine Insel'], ''),
+  A('Welches ist die größte Stadt Deutschlands?', 'Berlin', ['Hamburg', 'München', 'Köln'], '', true),
+  A('Welcher Fluss fließt durch Hamburg?', 'Elbe', ['Rhein', 'Donau', 'Main'], '', true)
+];
+POOLS9.sk6geo_europa = [
+  A('Auf welchem Kontinent liegt Deutschland?', 'Europa', ['Asien', 'Afrika', 'Nordamerika'], '', true),
+  A('Wie heißt die Hauptstadt von Frankreich?', 'Paris', ['Lyon', 'Rom', 'Madrid'], '', true),
+  A('Wie heißt die Hauptstadt von Italien?', 'Rom', ['Mailand', 'Venedig', 'Neapel'], '', true),
+  A('Welches Gebirge verläuft durch Frankreich, die Schweiz, Italien und Österreich?', 'Alpen', ['Pyrenäen', 'Karpaten', 'Ural'], '', true),
+  A('Welches Klima haben die Länder am Mittelmeer?', 'warme, trockene Sommer und milde, feuchte Winter', ['immer Schnee', 'immer Regenwald', 'immer Wüste'], ''),
+  A('Wie nennt man die Gemeinschaft vieler europäischer Staaten?', 'Europäische Union', ['Vereinte Nationen', 'NATO', 'Weltbank'], ''),
+  A('Welche Währung gilt in vielen EU-Ländern?', 'Euro', ['Dollar', 'Pfund', 'Franken'], ''),
+  A('Welches Meer liegt südlich von Europa?', 'Mittelmeer', ['Nordsee', 'Ostsee', 'Schwarzes Meer im Norden'], '', false)
+];
+POOLS9.sk6geo_klima = [
+  A('Was ist der Unterschied zwischen Wetter und Klima?', 'Das Klima ist das Wetter über viele Jahre.', ['Es gibt keinen Unterschied.', 'Wetter ist nur im Sommer.', 'Klima gibt es nur in Wüsten.'], ''),
+  A('Welche Klimazone liegt am Äquator?', 'Tropen', ['Polarzone', 'gemäßigte Zone', 'Subtropen'], '', true),
+  A('Wo ist es am kältesten?', 'an den Polen', ['am Äquator', 'am Mittelmeer', 'in der Wüste Sahara'], ''),
+  A('Was bewirkt der Treibhauseffekt?', 'Die Erde erwärmt sich durch Gase in der Luft.', ['Es regnet mehr Fische.', 'Es wird dunkel.', 'Die Erde wird gefroren.'], ''),
+  A('Wie nennt man Regen, der durch Berge entsteht?', 'Steigungsregen', ['Nebel', 'Hagel', 'Tau'], ''),
+  A('Welcher Wind weht in Deutschland meist?', 'Westwind', ['Ostwind', 'Nordwind', 'Südwind'], ''),
+  A('Was misst man mit einem Thermometer?', 'die Temperatur', ['den Regen', 'den Wind', 'den Luftdruck'], ''),
+  A('Was misst man mit einem Barometer?', 'den Luftdruck', ['die Temperatur', 'den Regen', 'die Windrichtung'], '')
+];
+POOLS9.sk5b_tiere = [
+  A('Welche Tiergruppe hat Fell und säugt ihre Jungen?', 'Säugetiere', ['Vögel', 'Reptilien', 'Fische'], '', true),
+  A('Wodurch atmen Fische?', 'durch Kiemen', ['durch Lungen', 'durch die Nase', 'durch Federn'], ''),
+  A('Welche Tiere legen Eier mit Hartschale und haben Federn?', 'Vögel', ['Fische', 'Amphibien', 'Säugetiere'], '', true),
+  A('Wie nennt man Tiere, die Pflanzen fressen?', 'Pflanzenfresser', ['Fleischfresser', 'Allesfresser', 'Aasfresser'], '', true),
+  A('Wie nennt man Tiere, die Pflanzen und Fleisch fressen?', 'Allesfresser', ['Pflanzenfresser', 'Fleischfresser', 'Insektenfresser'], '', true),
+  A('Wie nennt man Tiere mit Wirbelsäule?', 'Wirbeltiere', ['Wirbellose', 'Insekten', 'Weichtiere'], '', true),
+  A('Wie viele Beine hat ein Insekt?', '6', ['4', '8', '10'], ''),
+  A('Zu welcher Gruppe gehört der Frosch?', 'Amphibien', ['Reptilien', 'Säugetiere', 'Fische'], '', true),
+  A('Wie sind Reptilien gekennzeichnet?', 'trockene Schuppenhaut und wechselwarm', ['warmes Fell', 'Federn', 'Kiemen'], '')
+];
+POOLS9.sk5b_pflanzen = [
+  A('Wozu braucht die Pflanze Licht?', 'für die Fotosynthese', ['zum Atmen wie Tiere', 'für die Wurzeln', 'für die Farbe'], ''),
+  A('Welches Gas nehmen Pflanzen bei der Fotosynthese auf?', 'Kohlenstoffdioxid', ['Sauerstoff', 'Stickstoff', 'Wasserstoff'], ''),
+  A('Welches Gas geben Pflanzen bei der Fotosynthese ab?', 'Sauerstoff', ['Kohlenstoffdioxid', 'Stickstoff', 'Helium'], ''),
+  A('Aus welchem Teil der Blüte entsteht die Frucht?', 'aus dem Fruchtknoten', ['aus den Blütenblättern', 'aus dem Stängel', 'aus der Wurzel'], ''),
+  A('Wie nennt man die Übertragung von Pollen auf die Narbe?', 'Bestäubung', ['Keimung', 'Ernte', 'Verdauung'], '', true),
+  A('Wozu dienen die Wurzeln?', 'Wasser aufnehmen und festhalten', ['Blüten bilden', 'Samen tragen', 'Licht fangen'], ''),
+  A('Was braucht ein Samen zum Keimen?', 'Wasser und Wärme', ['nur Licht', 'nur Erde ohne Wasser', 'Eis'], ''),
+  A('Welcher Teil der Pflanze trägt die Blätter?', 'Stängel', ['Wurzel', 'Blüte', 'Frucht'], '', true)
+];
+POOLS9.sk6b_mensch = [
+  A('Wie viele Knochen hat ein Erwachsener ungefähr?', '206', ['106', '306', '56'], ''),
+  A('Welcher Knochen schützt das Gehirn?', 'Schädel', ['Becken', 'Rippe', 'Wirbel'], '', true),
+  A('Was verbindet Knochen an Gelenken?', 'Bänder', ['Haare', 'Nägel', 'Adern'], ''),
+  A('Welches Organ pumpt das Blut?', 'Herz', ['Lunge', 'Leber', 'Magen'], '', true),
+  A('Wo findet der Gasaustausch beim Atmen statt?', 'in den Lungenbläschen', ['im Magen', 'im Herzen', 'in den Nieren'], ''),
+  A('Welche Nährstoffe liefern vor allem Energie?', 'Kohlenhydrate und Fette', ['Wasser und Salz', 'nur Vitamine', 'nur Mineralstoffe'], ''),
+  A('Welches Sinnesorgan nimmt Licht wahr?', 'Auge', ['Ohr', 'Nase', 'Haut'], '', true),
+  A('Wo beginnt die Verdauung?', 'im Mund', ['im Magen', 'im Dickdarm', 'in der Lunge'], '')
+];
+POOLS9.sk6b_oeko = [
+  A('Was ist ein Ökosystem?', 'ein Lebensraum mit allen Lebewesen und ihren Beziehungen', ['ein einzelnes Tier', 'ein Dorf', 'eine Pflanze im Topf'], ''),
+  A('Wer ist in einer Nahrungskette der Produzent?', 'die Pflanze', ['der Fuchs', 'der Pilz', 'der Mensch'], '', true),
+  A('Was fressen Konsumenten?', 'andere Lebewesen', ['nur Wasser', 'nur Licht', 'Steine'], ''),
+  A('Welche Lebewesen zersetzen Laub zu Humus?', 'Zersetzer wie Pilze und Bakterien', ['Greifvögel', 'Rehe', 'Spechte'], ''),
+  A('Welche Baumart ist ein Nadelbaum?', 'Fichte', ['Buche', 'Eiche', 'Birke'], '', true),
+  A('Welche Baumart ist ein Laubbaum?', 'Buche', ['Fichte', 'Kiefer', 'Tanne'], '', true),
+  A('Wozu dient der Wald auch?', 'er speichert Wasser und reinigt die Luft', ['er macht Lärm', 'er trocknet den Boden', 'er erzeugt Strom'], ''),
+  A('Wie nennt man Tiere, die nachts aktiv sind?', 'nachtaktiv', ['tagaktiv', 'zugaktiv', 'schlafaktiv'], '')
+];
+const G5 = [['hs', 'real', 'ober', 'gym', 'ges', 'ms']], N6 = ['hs', 'real', 'ober', 'gym', 'ges'];
+LBS.push(
+  sklb('sk5g_a', ['ni', 'by'], ALL56, 5, 'geschichte', 1, 'Vorgeschichte und Antike', 'Urzeit-Insel', '🦴', '#e3c07a', '#a8742a', 'Pharao-Phantom', '🏺'),
+  sklb('sk6g_a', 'ni', N6, 6, 'geschichte', 1, 'Rom und Mittelalter', 'Rom-Insel', '🏛️', '#e3c07a', '#a8742a', 'Gladiator', '⚔️'),
+  sklb('sk6g_a_by', 'by', ['ms', 'gym'], 6, 'geschichte', 1, 'Rom und Mittelalter', 'Rom-Insel', '🏛️', '#e3c07a', '#a8742a', 'Gladiator', '⚔️'),
+  sklb('sk5geo_a', ['ni', 'by'], ALL56, 5, 'geo', 1, 'Orientierung und Deutschland', 'Karten-Kontinent', '🗺️', '#7fd3ff', '#2a74c4', 'Kompass-Krake', '🧭'),
+  sklb('sk6geo_a', 'ni', N6, 6, 'geo', 1, 'Europa und Klima', 'Europa-Insel', '🌍', '#7fd3ff', '#2a74c4', 'Klima-Koloss', '🌪️'),
+  sklb('sk6geo_a_by', 'by', ['ms', 'gym'], 6, 'geo', 1, 'Europa und Klima', 'Europa-Insel', '🌍', '#7fd3ff', '#2a74c4', 'Klima-Koloss', '🌪️'),
+  sklb('sk5b_a', ['ni', 'by'], ALL56, 5, 'bio', 1, 'Tiere und Pflanzen', 'Natur-Eiland', '🌿', '#8bdc6b', '#2f8f3a', 'Dschungel-Dino', '🦖'),
+  sklb('sk6b_a', 'ni', N6, 6, 'bio', 1, 'Mensch und Ökosystem', 'Körper-Kontinent', '🫀', '#ff9ab0', '#c43c64', 'Körper-Koloss', '🫁'),
+  sklb('sk6b_a_by', 'by', ['ms', 'gym'], 6, 'bio', 1, 'Mensch und Ökosystem', 'Körper-Kontinent', '🫀', '#ff9ab0', '#c43c64', 'Körper-Koloss', '🫁')
+);
+TPX('sk5g_vor', 'sk5g_a', 'Vorgeschichte und Quellen', 'Höhlen-Hafen', '🦴', 'Denke an Funde und Quellen.');
+TPX('sk5g_antike', 'sk5g_a', 'Ägypten und Griechenland', 'Nil-Delta', '🏺', 'Denke an Pharaonen und Poleis.');
+TPX('sk6g_rom', 'sk6g_a', 'Römisches Reich', 'Forum-Fjord', '🏛️', 'Denke an Rom und die Legionen.');
+TPX('sk6g_mittelalter', 'sk6g_a', 'Mittelalter', 'Burg-Bucht', '🏰', 'Denke an Burgen, Ritter und Städte.');
+TPX('sk6g_rom_by', 'sk6g_a_by', 'Römisches Reich', 'Forum-Fjord', '🏛️', 'Denke an Rom und die Legionen.', 'sk6g_rom');
+TPX('sk6g_mittelalter_by', 'sk6g_a_by', 'Mittelalter', 'Burg-Bucht', '🏰', 'Denke an Burgen, Ritter und Städte.', 'sk6g_mittelalter');
+TPX('sk5geo_orient', 'sk5geo_a', 'Orientierung auf der Erde', 'Globus-Gipfel', '🧭', 'Denke an Karte, Kontinente und Gradnetz.');
+TPX('sk5geo_land', 'sk5geo_a', 'Landschaften in Deutschland', 'Deutschland-Delta', '🏞️', 'Denke an Gebirge, Flüsse und Meere.');
+TPX('sk6geo_europa', 'sk6geo_a', 'Europa', 'Europa-Express', '🚆', 'Denke an Länder und Hauptstädte.');
+TPX('sk6geo_klima', 'sk6geo_a', 'Wetter und Klima', 'Wetter-Warte', '⛈️', 'Denke an Klimazonen.');
+TPX('sk6geo_europa_by', 'sk6geo_a_by', 'Europa', 'Europa-Express', '🚆', 'Denke an Länder und Hauptstädte.', 'sk6geo_europa');
+TPX('sk6geo_klima_by', 'sk6geo_a_by', 'Wetter und Klima', 'Wetter-Warte', '⛈️', 'Denke an Klimazonen.', 'sk6geo_klima');
+TPX('sk5b_tiere', 'sk5b_a', 'Wirbeltiere und Insekten', 'Tier-Tal', '🦊', 'Denke an Merkmale der Tiergruppen.');
+TPX('sk5b_pflanzen', 'sk5b_a', 'Pflanzen und Blüten', 'Blüten-Bucht', '🌻', 'Denke an Wurzel, Stängel, Blatt und Blüte.');
+TPX('sk6b_mensch', 'sk6b_a', 'Der Mensch', 'Körper-Kap', '🫀', 'Denke an Organe und ihre Aufgaben.');
+TPX('sk6b_oeko', 'sk6b_a', 'Wald und Ökosystem', 'Wald-Welt', '🌲', 'Denke an Nahrungsketten.');
+TPX('sk6b_mensch_by', 'sk6b_a_by', 'Der Mensch', 'Körper-Kap', '🫀', 'Denke an Organe und ihre Aufgaben.', 'sk6b_mensch');
+TPX('sk6b_oeko_by', 'sk6b_a_by', 'Wald und Ökosystem', 'Wald-Welt', '🌲', 'Denke an Nahrungsketten.', 'sk6b_oeko');
+
 
 function generate(topic, diff, st) {
   const recent = (st && st.recent && st.recent[topic]) || [];
