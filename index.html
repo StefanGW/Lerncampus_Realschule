@@ -3362,6 +3362,116 @@ Object.assign(GEN, {sk5_zahlen: m5_zahlen, sk5_rechnen: m5_rechnen, sk5_teiler: 
 ['brueche', 'dezimal', 'geometrie', 'daten', 'sach'].forEach(k => { GEN['sk6_' + k + '_by'] = d => { const t = GEN['sk6_' + k](d); t.topic = 'sk6_' + k + '_by'; return t; }; });
 ['rechtschr', 'wortarten', 'satz', 'texte'].forEach(k => { const id = 'sk5d_' + k; GEN[id] = pg(id, {rechtschr: 'Achte auf die Regel und lies den Satz laut.', wortarten: 'Frage nach dem Fall oder dem Zweck des Wortes.', satz: 'Frage nach dem Satzglied.', texte: 'Denke an die Merkmale der Textart.'}[k]); });
 
+/* ===== Klasse 5/6: Englisch (5 und 6) und Deutsch (6) für Niedersachsen und Bayern ===== */
+POOLS9.sk5e_grammatik = [
+  A('Wähle die richtige Form: „She ___ a dog.“', 'has got', ['have got', 'is got', 'are got'], 'Bei he/she/it heißt es „has got“.'),
+  A('Wähle die richtige Form: „I ___ ten years old.“', 'am', ['is', 'are', 'be'], ''),
+  A('Wähle die richtige Form: „They ___ friends.“', 'are', ['is', 'am', 'be'], ''),
+  A('Wie lautet die Mehrzahl von „child“?', 'children', ['childs', 'childes', 'childen'], 'Unregelmäßige Mehrzahl.'),
+  A('Wie lautet die Mehrzahl von „box“?', 'boxes', ['boxs', 'boxen', 'boxies'], 'Nach -x hängt man -es an.'),
+  A('Wähle die richtige Form: „He ___ football every day.“', 'plays', ['play', 'playing', 'is play'], 'Simple Present: bei he/she/it kommt ein -s.'),
+  A('Wähle die richtige Form: „We ___ to school by bus.“', 'go', ['goes', 'going', 'are go'], ''),
+  A('Wie fragt man „Wo wohnst du?“', 'Where do you live?', ['Where you live?', 'Where does you live?', 'Where live you?'], ''),
+  A('Wähle die richtige Form: „___ she like pizza?“', 'Does', ['Do', 'Is', 'Are'], 'Fragen im Simple Present mit he/she/it: does.'),
+  A('Wie verneint man „I like fish“?', 'I don\'t like fish.', ['I not like fish.', 'I doesn\'t like fish.', 'I no like fish.'], ''),
+  A('Wo ist der Stift? „The pen is ___ the table.“ (auf)', 'on', ['in', 'at', 'under'], ''),
+  A('Wähle: „The cat is ___ the box.“ (in)', 'in', ['on', 'at', 'to'], '')
+];
+POOLS9.sk5e_wortschatz = [
+  A('Was bedeutet „kitchen“?', 'Küche', ['Kirche', 'Küste', 'Kiste'], '', true),
+  A('Was bedeutet „bedroom“?', 'Schlafzimmer', ['Badezimmer', 'Wohnzimmer', 'Keller'], '', true),
+  A('Was bedeutet „uncle“?', 'Onkel', ['Tante', 'Opa', 'Cousin'], '', true),
+  A('Was bedeutet „Wednesday“?', 'Mittwoch', ['Dienstag', 'Donnerstag', 'Freitag'], '', true),
+  A('Wie heißt „Hausaufgaben“ auf Englisch?', 'homework', ['housework', 'schoolwork', 'handwork'], ''),
+  A('Wie heißt „Stundenplan“ auf Englisch?', 'timetable', ['clock', 'calendar', 'schedule-book'], ''),
+  A('Welches Wort ist ein Obst?', 'banana', ['bread', 'cheese', 'chicken'], '', true),
+  A('Was bedeutet „twenty-five“?', '25', ['52', '15', '35'], ''),
+  A('Wie heißt „Das Wetter ist gut“?', 'The weather is nice.', ['The wether is nice.', 'The weather are nice.', 'Weather is a nice.'], ''),
+  A('Was bedeutet „library“?', 'Bücherei', ['Buchladen', 'Labor', 'Lagerhalle'], 'Ein Buchladen heißt „bookshop“.', true),
+  A('Was bedeutet „to wear“?', 'tragen (Kleidung)', ['warten', 'waschen', 'wählen'], '')
+];
+POOLS9.sk6e_grammatik = [
+  A('Wähle: „Look! The children ___ in the garden.“', 'are playing', ['play', 'plays', 'played'], 'Present Progressive: be + Verb-ing.'),
+  A('Wähle: „Yesterday I ___ my grandma.“', 'visited', ['visit', 'visiting', 'visits'], 'Simple Past: regelmäßige Verben bekommen -ed.'),
+  A('Wie lautet das Simple Past von „go“?', 'went', ['goed', 'gone', 'goes'], 'Unregelmäßiges Verb.'),
+  A('Wie lautet das Simple Past von „see“?', 'saw', ['seed', 'seen', 'sees'], ''),
+  A('Wie lautet das Simple Past von „have“?', 'had', ['haved', 'has', 'haven'], ''),
+  A('Wähle: „Peter is ___ than Tom.“ (groß)', 'taller', ['tallest', 'more tall', 'tall'], 'Kurze Adjektive steigert man mit -er.'),
+  A('Wähle: „This is the ___ book.“ (interessant, Superlativ)', 'most interesting', ['interestingest', 'more interesting', 'interesting'], 'Lange Adjektive: most + Adjektiv.'),
+  A('Wähle: „I ___ visit London next summer.“ (Plan)', 'am going to', ['go to', 'went to', 'goes to'], ''),
+  A('Wähle: „We haven\'t got ___ milk.“', 'any', ['some', 'a', 'many'], 'In Verneinungen steht „any“.'),
+  A('Wähle: „There aren\'t ___ apples.“', 'many', ['much', 'a lot', 'any much'], '„many“ steht bei zählbaren Dingen.'),
+  A('Wie fragt man im Simple Past: „Du hast gespielt?“', 'Did you play?', ['Do you played?', 'Did you played?', 'Have you play?'], ''),
+  A('Wähle: „She ___ TV when I called.“', 'was watching', ['watched', 'watching', 'is watching'], 'Past Progressive: was/were + Verb-ing.')
+];
+POOLS9.sk6e_wortschatz = [
+  A('Was bedeutet „weekend“?', 'Wochenende', ['Wochentag', 'Woche', 'Werktag'], '', true),
+  A('Was bedeutet „to travel“?', 'reisen', ['trinken', 'treten', 'tragen'], '', true),
+  A('Wie heißt „Flughafen“ auf Englisch?', 'airport', ['harbour', 'station', 'airplane'], '', true),
+  A('Wie heißt „Eintrittskarte“ auf Englisch?', 'ticket', ['letter', 'card-pay', 'pass-point'], ''),
+  A('Was bedeutet „healthy“?', 'gesund', ['gesund aussehend', 'schwer', 'hell'], '', true),
+  A('Was bedeutet „expensive“?', 'teuer', ['billig', 'teuflisch', 'spannend'], '', true),
+  A('Was bedeutet „to forget“?', 'vergessen', ['vergeben', 'fragen', 'finden'], '', true),
+  A('Was bedeutet „mountain“?', 'Berg', ['Maus', 'Meer', 'Monat'], '', true),
+  A('Welches Wort passt: „I am ___ Germany.“ (Herkunft)', 'from', ['of', 'on', 'by'], 'Herkunft: be from.'),
+  A('Was bedeutet „thirsty“?', 'durstig', ['dreckig', 'dünn', 'dick'], '', true)
+];
+POOLS9.sk6d_zeiten = [
+  A('Welche Zeitform ist „Wir waren gegangen“?', 'Plusquamperfekt', ['Perfekt', 'Präteritum', 'Futur II'], ''),
+  A('Welche Zeitform ist „Du wirst lernen“?', 'Futur I', ['Präsens', 'Perfekt', 'Präteritum'], ''),
+  A('Bilde das Perfekt: „Ich (sehen)“', 'Ich habe gesehen.', ['Ich bin gesehen.', 'Ich habe gesah.', 'Ich sehte.'], ''),
+  A('Bilde das Perfekt: „Er (laufen)“', 'Er ist gelaufen.', ['Er hat gelaufen.', 'Er ist gelauft.', 'Er laufte.'], 'Bewegungsverben bilden das Perfekt oft mit „sein“.'),
+  A('Wie lautet das Präteritum von „denken“ (ich …)?', 'dachte', ['denkte', 'gedacht', 'denke'], ''),
+  A('Wie lautet das Plusquamperfekt von „essen“ (ich …)?', 'Ich hatte gegessen.', ['Ich habe gegessen.', 'Ich aß.', 'Ich werde essen.'], ''),
+  A('Wie heißt die Steigerung von „gern“?', 'lieber – am liebsten', ['gerner – am gernsten', 'mehr gern', 'gern – am gern'], ''),
+  A('Welche Zeitform beschreibt, was gerade passiert?', 'Präsens', ['Präteritum', 'Perfekt', 'Plusquamperfekt'], ''),
+  A('Wie heißt die Grundform von „ihr lest“?', 'lesen', ['lest', 'lasen', 'gelesen'], '')
+];
+POOLS9.sk6d_satz = [
+  A('Welcher Satz ist ein Satzgefüge?', 'Ich bleibe zu Hause, weil es regnet.', ['Es regnet.', 'Ich komme und du gehst.', 'Komm bitte her!'], 'Ein Satzgefüge besteht aus Haupt- und Nebensatz.'),
+  A('Welche Konjunktion nennt einen Grund?', 'weil', ['obwohl', 'damit', 'sodass'], '', true),
+  A('Welche Konjunktion drückt einen Gegensatz aus?', 'obwohl', ['weil', 'damit', 'und'], ''),
+  A('Welche Konjunktion nennt eine Absicht?', 'damit', ['weil', 'obwohl', 'aber'], ''),
+  A('Welcher Satz ist richtig gesetzt?', 'Als es klingelte, ging sie zur Tür.', ['Als es klingelte ging sie zur Tür.', 'Als, es klingelte, ging sie zur Tür.', 'Als es klingelte; ging sie zur Tür.'], 'Nebensatz und Hauptsatz trennt ein Komma.'),
+  A('Welches Satzglied ist „dem Lehrer“ in „Ich helfe dem Lehrer“?', 'Dativobjekt', ['Subjekt', 'Akkusativobjekt', 'Prädikat'], 'Frage: Wem helfe ich?'),
+  A('Was ist ein Relativsatz?', 'ein Nebensatz, der ein Nomen näher beschreibt', ['ein Fragesatz', 'ein Hauptsatz ohne Verb', 'ein Satz mit Ausrufezeichen'], 'Beispiel: Das Buch, das ich lese, ist spannend.'),
+  A('Welches Wort leitet einen Relativsatz ein?', 'der, die, das', ['und', 'oder', 'sehr'], '')
+];
+POOLS9.sk6d_texte = [
+  A('Wie nennt man den Vergleich „schnell wie der Wind“?', 'Vergleich', ['Metapher', 'Reim', 'Personifikation'], 'Er enthält das Wort „wie“.', true),
+  A('Wie nennt man „Die Sonne lacht“?', 'Personifikation', ['Vergleich', 'Reim', 'Alliteration'], 'Etwas Unbelebtes handelt wie ein Mensch.', true),
+  A('Wie nennt man Wörter mit gleichem Anfangslaut, z. B. „Milch macht müde Männer munter“?', 'Alliteration', ['Reim', 'Metapher', 'Vergleich'], '', true),
+  A('Wie nennt man ein sprachliches Bild ohne „wie“, z. B. „Zeit ist Geld“?', 'Metapher', ['Vergleich', 'Alliteration', 'Strophe'], '', true),
+  A('Was gehört in einen Bericht?', 'die W-Fragen (Wer, Was, Wann, Wo, Wie)', ['Gefühle und Meinungen', 'Zaubersprüche', 'Reime'], ''),
+  A('Wie beschreibt man in einer Personenbeschreibung?', 'sachlich und genau im Präsens', ['mit vielen Übertreibungen', 'in der Zukunft', 'nur mit Gefühlen'], ''),
+  A('Was ist die Lehre in einer Fabel?', 'die Moral am Ende', ['der Anfang', 'der Titel', 'die Überschrift'], ''),
+  A('Was ist ein Erzähler?', 'die Stimme, die eine Geschichte erzählt', ['der Autor selbst immer', 'der Titel', 'ein Reim'], '')
+];
+const sk2 = (id, land, art, grade, subject, num, name, island, emoji, c1, c2, boss, bemo) => sklb(id, land, art, grade, subject, num, name, island, emoji, c1, c2, boss, bemo);
+const ALL56 = ['hs', 'real', 'ober', 'gym', 'ges', 'ms'];
+LBS.push(
+  sk2('sk5e_a', ['ni', 'by'], ALL56, 5, 'englisch', 1, 'Grammatik und Wortschatz', 'English-Eiland', '🇬🇧', '#ff9ac0', '#c4306a', 'Grammar-Gorilla', '🦍'),
+  sk2('sk6e_a', 'ni', ['hs', 'real', 'ober', 'gym', 'ges'], 6, 'englisch', 1, 'Past, Future und Vergleiche', 'London-Insel', '🎡', '#ff9ac0', '#c4306a', 'Past-Phantom', '👻'),
+  sk2('sk6e_a_by', 'by', ['ms', 'gym'], 6, 'englisch', 1, 'Past, Future und Vergleiche', 'London-Insel', '🎡', '#ff9ac0', '#c4306a', 'Past-Phantom', '👻'),
+  sk2('sk6d_a', 'ni', ['hs', 'real', 'ober', 'gym', 'ges'], 6, 'deutsch', 1, 'Zeitformen und Sätze', 'Satzbau-Schloss', '🏰', '#7fe3c8', '#1a9c8c', 'Konjunktions-Kobold', '🧌'),
+  sk2('sk6d_b', 'ni', ['hs', 'real', 'ober', 'gym', 'ges'], 6, 'deutsch', 2, 'Texte und Stilmittel', 'Stilmittel-Strand', '🎭', '#ffd36b', '#e08a1a', 'Metaphern-Magier', '🧙'),
+  sk2('sk6d_a_by', 'by', ['ms', 'gym'], 6, 'deutsch', 1, 'Zeitformen und Sätze', 'Satzbau-Schloss', '🏰', '#7fe3c8', '#1a9c8c', 'Konjunktions-Kobold', '🧌'),
+  sk2('sk6d_b_by', 'by', ['ms', 'gym'], 6, 'deutsch', 2, 'Texte und Stilmittel', 'Stilmittel-Strand', '🎭', '#ffd36b', '#e08a1a', 'Metaphern-Magier', '🧙')
+);
+const TPX = (id, lb, name, place, emoji, tip, srcId) => { if (srcId) POOLS9[id] = POOLS9[srcId].map(it => it.slice()); TOPICS.push({id, lb, name, place, emoji}); GEN[id] = pg(id, tip); };
+TPX('sk5e_grammatik', 'sk5e_a', 'Grammatik: be, have got, Simple Present', 'Grammar-Garden', '🌱', 'Denke an die Person und die Zeitform.');
+TPX('sk5e_wortschatz', 'sk5e_a', 'Wortschatz: Haus, Familie, Essen', 'Word-Wood', '🌲', 'Sprich das Wort laut aus.');
+TPX('sk6e_grammatik', 'sk6e_a', 'Present Progressive, Past, Vergleiche', 'Tower-Tense', '🗼', 'Achte auf Signalwörter wie yesterday oder now.');
+TPX('sk6e_wortschatz', 'sk6e_a', 'Wortschatz: Reisen, Gesundheit, Einkaufen', 'Travel-Town', '✈️', 'Sprich das Wort laut aus.');
+TPX('sk6e_grammatik_by', 'sk6e_a_by', 'Present Progressive, Past, Vergleiche', 'Tower-Tense', '🗼', 'Achte auf Signalwörter wie yesterday oder now.', 'sk6e_grammatik');
+TPX('sk6e_wortschatz_by', 'sk6e_a_by', 'Wortschatz: Reisen, Gesundheit, Einkaufen', 'Travel-Town', '✈️', 'Sprich das Wort laut aus.', 'sk6e_wortschatz');
+TPX('sk6d_zeiten', 'sk6d_a', 'Zeitformen und Steigerung', 'Zeiten-Zinne', '⏳', 'Überlege, wann etwas passiert.');
+TPX('sk6d_satz', 'sk6d_a', 'Satzgefüge und Konjunktionen', 'Gefüge-Garten', '🧱', 'Welche Konjunktion passt zum Sinn?');
+TPX('sk6d_texte', 'sk6d_b', 'Stilmittel und Textarten', 'Metaphern-Markt', '🎨', 'Achte auf „wie“ und auf Bilder.');
+TPX('sk6d_zeiten_by', 'sk6d_a_by', 'Zeitformen und Steigerung', 'Zeiten-Zinne', '⏳', 'Überlege, wann etwas passiert.', 'sk6d_zeiten');
+TPX('sk6d_satz_by', 'sk6d_a_by', 'Satzgefüge und Konjunktionen', 'Gefüge-Garten', '🧱', 'Welche Konjunktion passt zum Sinn?', 'sk6d_satz');
+TPX('sk6d_texte_by', 'sk6d_b_by', 'Stilmittel und Textarten', 'Metaphern-Markt', '🎨', 'Achte auf „wie“ und auf Bilder.', 'sk6d_texte');
+
 
 function generate(topic, diff, st) {
   const recent = (st && st.recent && st.recent[topic]) || [];
