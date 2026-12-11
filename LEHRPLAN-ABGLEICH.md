@@ -50,3 +50,10 @@ Nicht eindeutig prüfbar: Englisch Realschule nennt bis Ende 6 nur Niveau A1 ohn
 - Viele Themen nutzen Aufgaben der bayerischen Realschule 6 über Wrapper wieder; die genaue Passung zum jeweiligen Lehrplan ist nicht für jedes Thema einzeln geprüft.
 - Neu: Musik, Kunst, Religion/Werte (konfessionsneutral), Informatik, Politik/Gesellschaft, Natur und Technik und Grundschule mit weiteren Themen.
 - Leere Fächer werden ausgeblendet. Sport ist ausgenommen.
+
+## Runde 5: Nordrhein-Westfalen (Klasse 3/4 und 5/6)
+- Schularten: Grundschule, Hauptschule, Realschule, Sekundarschule, Gymnasium, Gesamtschule.
+- Inselnamen nach Kernlehrplan NRW: Mathe Grundschule (Zahlen und Operationen, Größen und Messen, Raum und Form, Daten, Häufigkeit und Wahrscheinlichkeit); Mathe Sek I (Arithmetik/Algebra, Funktionen, Geometrie, Stochastik); Deutsch (Schreiben, Lesen – Umgang mit Texten und Medien, Reflexion über Sprache); Sachunterricht (Natur und Leben, Raum, Umwelt und Mobilität, Technik und Arbeitswelt, Mensch und Gemeinschaft, Zeit und Kultur).
+- Geschichte nach den Inhaltsfeldern des Gymnasial-KLP (Frühe Kulturen und erste Hochkulturen, Antike Lebenswelten: Poleis und Imperium Romanum, Lebenswelten im Mittelalter). Am Gymnasium erst ab Klasse 6.
+- Erdkunde nach Inhaltsfeldern (Unterschiedlich strukturierte Siedlungen, Landschaftszonen); Biologie nach Inhaltsfeldern (Vielfalt und Angepasstheiten von Lebewesen, Bau und Leistung des menschlichen Körpers).
+- Aufgaben sind aus den vorhandenen Niedersachsen-Themen übernommen; die Passung zu den Kernlehrplänen der einzelnen Schularten (Haupt-, Real-, Sekundar-, Gesamtschule) ist nicht für jede Aufgabe einzeln geprüft.
